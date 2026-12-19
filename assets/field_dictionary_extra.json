@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "schema": "主字典未登记 / 未给中文名的字段表头补充",
+    "note": "主字典 assets/field_dictionary.json 只登记服务端响应中实际出现过的字段路径，结构 A（85 字段明文价场景）用到的 9 个价键不在其中；另有若干顶层字段虽已登记但 cn 为空。两者导出全字段表时都会退回英文表头，本文件补齐。",
+    "cn_source": "字段名直译参考(非权威,仅供理解)；命名与核心表 price_display/price_origin/price_discount/price_step 保持一致",
+    "why_separate": "主字典的 _meta 计数（591/2/593）被 selftest 硬断言，补登会打破断言，故独立成文件",
+    "scope_limit": "只收录线上抓包中**实际带值**且语义可由取值证据确定的顶层字段。大量主字典里 cn 退化（如 areaName→'名称'、queryNum→'数量'）的问题刻意不在这里逐条改写——那仍属直译推测，正确解法是从药师帮前端 bundle 提取真实 i18n 映射，见 字段分析/01_总览与结论.md 的 P1 项。",
+    "known_conflict": "chainPrice 在详情分组被主字典记为「整件价」，本文件按结构 A 价键语境记为「连锁价」；两者分属不同工作表，暂不合并。"
+  },
+  "price": "挂网价",
+  "stepPrice": "阶梯价",
+  "minprice": "最低价",
+  "singlePrice": "单盒价",
+  "chainPrice": "连锁价",
+  "old_price": "原价",
+  "promotionalPrice": "促销价",
+  "disPriceInfo": "折后信息",
+  "recommendedRetailPrice": "建议零售价",
+  "specificationWithPrefix": "规格（含包装前缀）",
+  "midPackUnit": "中包装单位",
+  "busiScope": "经营范围",
+  "couponDisInfoItemListNew": "单品阶梯券明细",
+  "promotionalLabels": "促销标签"
+}

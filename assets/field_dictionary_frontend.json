@@ -1,0 +1,335 @@
+{
+  "_meta": {
+    "schema": "有实证的字段中文表头，优先级高于主字典与 extra 的直译名",
+    "purpose": "主字典 assets/field_dictionary.json 里 84% 的中文标着「字段名直译参考(非权威)」，从未与界面或取值核对。本文件只收有实证的条目，用于修正 Sheet2「全字段保真」与 Sheet3「详情全字段」的表头。",
+    "grade": {
+      "A": "服务端 title 或前端 bundle 白纸黑字",
+      "B": "UI / DOM 逐项实测（含值反查配对）",
+      "V": "取值实证：由真实抓包值反证原表头说错了内容，必须附 value_sample",
+      "N": "命名推断：无界面或服务端白纸黑字，仅为消除同层撞名 / 补足丢失的限定词而按字段构词命名。必须附 basis 说明推断依据，不得宣称为界面原文。",
+      "X": "争议项：既有命名被真实取值否证或语义归属未定。本层保留但不覆盖表头（cn 仅作记录），需带 UI 逐字段实测后定夺。"
+    },
+    "evidence_source": "报告区/26、41、43、31；导出/验收表B；字段分析/07_既有前端实证汇编.md、08_用户指定命名与实证对照.md；V 级来自 字段分析/_value_audit.py 对 15 行真实搜索行 + 123 个详情字段的取值审计",
+    "precedence": "主字典 < field_dictionary_extra.json < 本文件",
+    "dual_name_rule": "用户单独指定过名称、且与前端实证名不同时，按用户规则写成「用户指定名/实证名」，用 / 分隔。",
+    "scope_policy": "本层只动 Sheet2/Sheet3 的字段表头，不覆盖任何核心列名。26 列基线中 provider / specification / price_display 已按「用户指定名/实证名」双写修订（见 DEC-012），因此 drugname→商品名称、valid_date→有效期至、stepPrice→阶梯价 仍排除在本层之外，避免与核心表头形成同概念两名。",
+    "not_authoritative_for": "主字典中其余数百条仍为无实证直译名，本文件不为它们背书。",
+    "precedence_note": "export.frontend_overrides() 只采纳 A/B/V 三级；N 级同样采纳（其目的即修正表头），但 X 级必须排除，避免用被否证的名字覆盖主字典。",
+    "known_cross_sheet_divergence": {
+      "status": "已登记，未修",
+      "why": "核心表 26 列表头是冻结基线（DEC-012 只授权改了 3 列），全字段/详情表表头来自字段字典。两者对同一概念可能给出不同措辞。彻底统一需要再做一次基线修订，本轮不擅自扩大改动范围，先如实登记。",
+      "items": [
+        {
+          "概念": "商家/店铺名",
+          "核心表": "店铺名称/商家名称",
+          "全字段表": "provider_name=商家名称；本层 providername=店铺名",
+          "性质": "DEC-012 引入"
+        },
+        {
+          "概念": "规格",
+          "核心表": "商品规格/包装规格",
+          "全字段表": "specification=规格（主字典现名）",
+          "性质": "DEC-012 引入"
+        },
+        {
+          "概念": "价格载体 vs 展示价",
+          "核心表": "挂网价(元)/当前价(元)",
+          "全字段表": "priceToken=价格令牌(protobuf密文)",
+          "性质": "非分歧——核心表是可读价，全字段表是原始密文，本就该不同名"
+        },
+        {
+          "概念": "有效期",
+          "核心表": "有效期",
+          "全字段表": "valid_date=有效日期",
+          "性质": "主字典旧译，待与 drugname/valid_date 一并在基线修订中统一"
+        },
+        {
+          "概念": "活动类型",
+          "核心表": "活动类型",
+          "全字段表": "promotion_type=促销类型",
+          "性质": "同上"
+        }
+      ]
+    },
+    "cover_core_column_names_rule": "本层默认不得覆盖核心列名。唯一例外：当新值恰等于该列的核心表头时允许，其作用是让全字段/详情表与核心表统一到同一个名字（协调，而非引入分歧）。",
+    "resolution_2_2_0": {
+      "source": "09_详情标签值锚定实证（19 份真实 v5280 详情响应，服务端 title + 值锚定）",
+      "specification": "A 级定论=包装规格。核心表头 DEC-012 已双写为「商品规格/包装规格」，含此名；druginfo.specification 详情页 title=包装规格",
+      "manufacturer": "A 级定论=生产厂家（详情页 title 亦作「厂家」）。核心列 manufacturer 冻结表头=厂家，与证据一致；店铺名是 provider 列，二者不可混",
+      "valid_date": "A/B 级=有效期（搜索卡片实测），核心表头保持有效期",
+      "promotion_type": "仍未定论：详情响应中无独立『活动类型』title，activitytype/sale_type 语义未澄清，维持核心冻结名",
+      "detail_manual_sheet": "新增 Sheet4「详情说明书」把 druginfo 嵌套文本字段（批准文号/功能主治/成分/用法用量/不良反应/禁忌/注意事项/包装规格/生产厂家/通用名/医保代码…）摊平为 A 级带名列"
+    }
+  },
+  "max_amount": {
+    "cn": "限购",
+    "grade": "B",
+    "evidence": "10_DOM与API配对实证：搜索卡片『限购』标签后的数字集合 100% 落在 max_amount 内；left_amount 与之同值故不可二选一，但『限购』文案已证实",
+    "value_sample": "23 / 20"
+  },
+  "orderAmountPlus": {
+    "cn": "已拼数量",
+    "grade": "B",
+    "evidence": "对照表B §① r20"
+  },
+  "warehouseName": {
+    "cn": "发货仓",
+    "grade": "B",
+    "evidence": "对照表B §① r9"
+  },
+  "tagList": {
+    "cn": "商品标签",
+    "grade": "B",
+    "evidence": "对照表B §① r24（原与 excellentTags 同称「标签」，造成重名表头）"
+  },
+  "excellentTags": {
+    "cn": "优质服务标签",
+    "grade": "B",
+    "evidence": "对照表B §① r26（原与 tagList 同称「标签」，造成重名表头）"
+  },
+  "deliveryPlace": {
+    "cn": "发货地",
+    "grade": "A",
+    "evidence": "报告26 §二"
+  },
+  "midPack": {
+    "cn": "中包装数",
+    "grade": "A",
+    "evidence": "报告41 §二 r10 + 对照表B §④（原 cn 为空，表头退回英文）"
+  },
+  "wholePack": {
+    "cn": "整件数量",
+    "grade": "A",
+    "evidence": "报告41 §二 r11 + 对照表B §④（原 cn 为空，表头退回英文）"
+  },
+  "unitedAssess": {
+    "cn": "评分",
+    "grade": "B",
+    "evidence": "对照表B §① r28（原 cn 为空）"
+  },
+  "providername": {
+    "cn": "店铺名称(全称)",
+    "grade": "B",
+    "evidence": "对照表B §① r29；19份详情复核：为带后缀的完整店铺名（如『央拓医药旗舰店』），与 proName 简称不同值（_label_audit.md C6）"
+  },
+  "fastDeliveryDesc": {
+    "cn": "发货时效",
+    "grade": "B",
+    "evidence": "对照表B §① r27（原直译为「描述」，丢限定词）"
+  },
+  "drugimageurl": {
+    "cn": "商品图片链接",
+    "grade": "A",
+    "evidence": "报告41 §二 r23"
+  },
+  "minamount": {
+    "cn": "起购/起购量",
+    "grade": "B",
+    "evidence": "用户指定「起购」(报告42v2) ≠ 服务端 title「起购量」(报告43 §4.1)，按双名规则并列"
+  },
+  "order_amount": {
+    "cn": "成交金额/已拼数量",
+    "grade": "X",
+    "evidence": "10_DOM与API配对实证：搜索卡片无 order_amount 的独立标签；『已拼』数字集合 90% 命中 orderAmountPlus（非 order_amount）。order_amount 15/15 实测为 0，卡片不可观测",
+    "disputed": "已定论部分：orderAmountPlus=已拼数量。未定论部分：order_amount 界面文案（仅出现在被 40060 拦的详情页），静态与卡片侧均无法定名",
+    "note": "标记为争议项，表头仍沿用主字典现名，本层不覆盖"
+  },
+  "priceToken": {
+    "cn": "价格令牌(protobuf密文)",
+    "grade": "V",
+    "value_sample": "CMf23NEEIAQqBTIyLjE5MgX/////BzoFMjIuMTk6BTIyLjE5Qh",
+    "evidence": "原表头「价格」误导：该字段值是 base64 protobuf 串，不是价格数值，需解码后才是挂网价/阶梯价"
+  },
+  "disPrice": {
+    "cn": "折后价密文",
+    "grade": "V",
+    "value_sample": "/KeXhX7qJCCCIOyJjsrKSnsSygWyeSTFOYs/0ziRFPsac",
+    "evidence": "原表头「价格」；实际值是 base64 密文，非可读价格"
+  },
+  "disPriceStr": {
+    "cn": "折后价文案前缀",
+    "grade": "V",
+    "value_sample": "折后约¥",
+    "evidence": "原表头「价格」；实际值是文案片段，不含数字"
+  },
+  "success_time": {
+    "cn": "成交时间戳",
+    "grade": "V",
+    "value_sample": "1797007300",
+    "evidence": "原表头「时间」；实际值是 10 位 unix 秒级时间戳"
+  },
+  "leaveBeginTime": {
+    "cn": "活动开始倒计时",
+    "grade": "V",
+    "value_sample": "0",
+    "evidence": "原表头「时间」；实际值是数值秒数，非时刻"
+  },
+  "promotion_url": {
+    "cn": "促销角标图链接",
+    "grade": "V",
+    "value_sample": "https://ysbpictencent.ysbang.cn/scm/2026/6/f3...",
+    "evidence": "原表头「链接」过于笼统；值为图片 URL"
+  },
+  "promotion_url2": {
+    "cn": "促销角标图2链接",
+    "grade": "V",
+    "value_sample": "https://ysbpic.ysbang.cn/scm/2024/11/3d4fde.png",
+    "evidence": "原表头「链接」与 promotion_url 撞名；值同为图片 URL"
+  },
+  "freeshippingDesc": {
+    "cn": "包邮门槛文案",
+    "grade": "V",
+    "value_sample": "{\"texts\": [{\"text\": \"299免邮\", ...}]}",
+    "evidence": "原表头「描述」过于笼统；值是包邮门槛文案结构"
+  },
+  "wholesaleLabel": {
+    "cn": "批发标签",
+    "grade": "V",
+    "value_sample": "{\"labelName\": \"云闪付专享\", \"fillColor\": \"#ff8838\"}",
+    "evidence": "原表头「批发」是动词/名词误译；值为标签对象（含 labelName）"
+  },
+  "wholesaleLabelList": {
+    "cn": "批发标签列表",
+    "grade": "V",
+    "value_sample": "[{\"labelName\": \"云闪付专享\", ...}]",
+    "evidence": "原表头「批发」；值为标签对象数组，且与 wholesaleLabel 撞名"
+  },
+  "wsTags": {
+    "cn": "服务标签",
+    "grade": "V",
+    "value_sample": "[{\"word\": \"京东快递\", \"textColor\": \"#fe6200\"}]",
+    "evidence": "原表头「标签」过于笼统；值是商家服务/快递类标签"
+  },
+  "proName": {
+    "cn": "店铺名称",
+    "grade": "V",
+    "value_sample": "央拓医药",
+    "evidence": "原表头「名称」；值实为店铺/渠道名。注意为不带后缀的简称（如『央拓医药』），完整店铺名在 providername（带『旗舰店』后缀），二者不同值（_label_audit.md C6 订正原样本值误写成带后缀）"
+  },
+  "areaName": {
+    "cn": "区域名称",
+    "grade": "N",
+    "evidence": "原表头「名称」丢限定词（命名推断，非界面原文）",
+    "basis": "字段由 area+Name 构成，且与 detail 内其他 name 字段同现；未观测到取值"
+  },
+  "fastDeliveryFlag": {
+    "cn": "发货快标识文案",
+    "grade": "V",
+    "value_sample": "发货快",
+    "evidence": "原表头「标志」暗示布尔；值实际是中文文案"
+  },
+  "streetId": {
+    "cn": "街道ID",
+    "grade": "V",
+    "value_sample": "36298",
+    "evidence": "原表头「ID」过于笼统"
+  },
+  "videoType": {
+    "cn": "视频类型",
+    "grade": "V",
+    "value_sample": "0",
+    "evidence": "原表头「类型」过于笼统"
+  },
+  "videoUrl": {
+    "cn": "视频链接",
+    "grade": "N",
+    "evidence": "原表头「链接」过于笼统（命名推断，非界面原文）",
+    "basis": "字段名 video+Url 构词；未观测到取值"
+  },
+  "userAssessGrade": {
+    "cn": "用户评分等级",
+    "grade": "N",
+    "evidence": "原表头「用户」丢限定词（命名推断，非界面原文）",
+    "basis": "与 userAssess 同现且后缀 Grade；为避免与 userAssess 撞名而区分，非观测"
+  },
+  "userAssess": {
+    "cn": "用户评分",
+    "grade": "N",
+    "evidence": "原表头「用户」；与 userAssessGrade 撞名（命名推断，非界面原文）",
+    "basis": "assess 语义推断；原表头「用户」丢限定词"
+  },
+  "hasSaomaEvent": {
+    "cn": "是否有扫码事件",
+    "grade": "N",
+    "evidence": "原表头「是否有」被截断，缺宾语（命名推断，非界面原文）",
+    "basis": "has+Saoma(拼音)+Event 构词；原表头「是否有」被截断缺宾语"
+  },
+  "showProviderEntrance": {
+    "cn": "显示供应商入口",
+    "grade": "N",
+    "evidence": "原表头「是否显示」与其余 3 个 show* 撞名（命名推断，非界面原文）",
+    "basis": "4 个 show* 原同称「是否显示」，按后缀区分；命名推断"
+  },
+  "showFavorite": {
+    "cn": "显示收藏",
+    "grade": "N",
+    "evidence": "原表头「是否显示」撞名（命名推断，非界面原文）",
+    "basis": "同上，按后缀 Favorite 区分"
+  },
+  "showReport": {
+    "cn": "显示举报",
+    "grade": "N",
+    "evidence": "原表头「是否显示」撞名（命名推断，非界面原文）",
+    "basis": "同上，按后缀 Report 区分"
+  },
+  "showCorrection": {
+    "cn": "显示纠错",
+    "grade": "N",
+    "evidence": "原表头「是否显示」撞名（命名推断，非界面原文）",
+    "basis": "同上，按后缀 Correction 区分"
+  },
+  "deliveryTag": {
+    "cn": "配送标签",
+    "grade": "N",
+    "evidence": "原表头「配送」与 delivery_policy 撞名（命名推断，非界面原文）",
+    "basis": "与 delivery_policy 原同称「配送」，按后缀区分；命名推断"
+  },
+  "delivery_policy": {
+    "cn": "配送政策",
+    "grade": "N",
+    "evidence": "原表头「配送」撞名（命名推断，非界面原文）",
+    "basis": "同上，按后缀 policy 区分"
+  },
+  "extend_desc": {
+    "cn": "扩展描述",
+    "grade": "N",
+    "evidence": "原表头「描述」过于笼统（命名推断，非界面原文）",
+    "basis": "extend+desc 构词；原表头「描述」过于笼统"
+  },
+  "push_ad_title": {
+    "cn": "推广位标题",
+    "grade": "N",
+    "evidence": "原表头「标题」过于笼统（命名推断，非界面原文）",
+    "basis": "push_ad 前缀构词；原表头「标题」过于笼统"
+  },
+  "push_ad_url": {
+    "cn": "推广位链接",
+    "grade": "N",
+    "evidence": "原表头「链接」与 videoUrl 撞名（命名推断，非界面原文）",
+    "basis": "同上；与 videoUrl 原撞名「链接」"
+  },
+  "tcmProdPlace": {
+    "cn": "产地",
+    "grade": "N",
+    "evidence": "中药饮片产地字段，与搜索行 prodPlace 同义（命名推断，非界面原文）",
+    "basis": "与搜索行 prodPlace 同义推断；未观测到取值"
+  },
+  "valid_date": {
+    "cn": "有效期",
+    "grade": "B",
+    "evidence": "10_DOM与API配对实证：搜索卡片行内文案为『有效期2028-05-31』，非『有效期至』；与核心表 price_display 同期实测",
+    "value_sample": "有效期2028-05-31"
+  },
+  "prodDate": {
+    "cn": "生产日期",
+    "grade": "A",
+    "evidence": "09_详情标签值锚定实证：pcWsInfoList.drugInfoListRight title=生产日期，19份详情值锚定顶层 prodDate 唯一命中",
+    "value_sample": "2026-08-03 / 2025-02-21"
+  },
+  "recommendedRetailPrice": {
+    "cn": "建议零售价",
+    "grade": "A",
+    "evidence": "09_详情标签值锚定实证：pcWsInfoList.drugInfoListRight title=建议零售价（值带￥前缀，故值锚定未命中，但顶层仅此一枚零售字段）",
+    "value_sample": "￥15.70 / ￥25.00"
+  }
+}

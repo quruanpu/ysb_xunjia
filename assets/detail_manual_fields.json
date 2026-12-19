@@ -1,0 +1,27 @@
+{
+  "_meta": {
+    "schema": "详情说明书表的列清单：把详情页 druginfo 嵌套块内、服务端带中文标签的高价值文本字段提为独立列。",
+    "why": "详情接口把说明书正文（批准文号/功能主治/成分/用法用量/不良反应/禁忌/注意事项…）全埋在 druginfo 对象里；Sheet3「详情全字段」按顶层键成列，druginfo 只占一格 JSON 块，这些字段不可读不可筛。本表按 A 级证据（服务端 title + 真实抓包值锚定，见 字段分析/09_详情标签值锚定实证.md、_label_audit.md）把它们摊平成带名列。",
+    "grade": "A=服务端 title 且值锚定唯一命中；B=服务端 title 但覆盖不全（如医保代码仅 15/19 有此键）；P=父列 priceTitle/title 直接给出",
+    "path_syntax": "dot 路径相对 detail.data 根；druginfo.approval 表示 data['druginfo']['approval']",
+    "empty_policy": "字段缺失或为空串时该列留空，不报错；整行无任何命中则不进本表",
+    "precedence": "本表是 Sheet3 的提炼视图，不替代 Sheet3 的原始保真",
+    "naming_note": "服务端把 druginfo.drugname 标为『商品名称』，但其值实为药品通用名；含品牌的完整名在 druginfo.cnName。本表如实采用服务端 label，不另设『通用名』列（commonName 与 drugname 19/19 恒等，无独立 title，见 _label_audit.md C1/C4）。"
+  },
+  "columns": [
+    {"cn": "商品名称/通用名", "path": "druginfo.drugname", "grade": "A", "evidence": "服务端 title=商品名称（drugInfoListBottom），值锚定 druginfo.drugname 19/19；报告42 用户单独指定名『通用名』，而该值确为通用名（如『非洛地平缓释片』），按用户规则双写。含品牌的完整名在 druginfo.cnName（如『波依定 非洛地平缓释片』）。注：druginfo.commonName 与本值 19/19 恒等，不单设列（_label_audit.md C1/C4）"},
+    {"cn": "包装规格", "path": "druginfo.specification", "grade": "A", "evidence": "drugInfoList title=包装规格，值锚定 38/19（左右两侧同标）"},
+    {"cn": "生产厂家", "path": "druginfo.manufacturer", "grade": "A", "evidence": "title=生产厂家/厂家，值锚定 druginfo.manufacturer 19/19（生产企业，非店铺）"},
+    {"cn": "批准文号", "path": "druginfo.approval", "grade": "A", "evidence": "title=批准文号，值锚定 19/19（国药准字…）"},
+    {"cn": "医保代码", "path": "druginfo.medicareCode", "grade": "B", "evidence": "title=医保代码，值锚定 druginfo.medicareCode 命中 15/19（4 份详情无此键，故定 B 非 A）；命中值为医保编码串"},
+    {"cn": "主要成分", "path": "druginfo.component", "grade": "A", "evidence": "title=主要成分，值锚定 19/19"},
+    {"cn": "功能主治", "path": "druginfo.indication", "grade": "A", "evidence": "title=功能主治，值锚定 19/19；druginfo.indicationTitle=功能主治"},
+    {"cn": "用法用量", "path": "druginfo.routeid", "grade": "A", "evidence": "title=用法用量；字段 19/19 有值，服务端 title 块渲染 13/19；字段名 routeid 与语义不符属服务端命名"},
+    {"cn": "不良反应", "path": "druginfo.adverse_reactions", "grade": "A", "evidence": "title=不良反应；字段 19/19 有值，服务端 title 块渲染 13/19"},
+    {"cn": "禁忌", "path": "druginfo.contraind", "grade": "A", "evidence": "title=禁忌；字段 19/19 有值，服务端 title 块渲染 13/19"},
+    {"cn": "注意事项", "path": "druginfo.guidemess", "grade": "A", "evidence": "title=注意事项；字段 19/19 有值，服务端 title 块渲染 13/19"},
+    {"cn": "OTC分类", "path": "druginfo.otcContent", "grade": "A", "evidence": "druginfo.otcContent=OTC/Rx；与 otc 数值码(2/1)对应"},
+    {"cn": "建议零售价", "path": "recommendedRetailPrice", "grade": "A", "evidence": "drugInfoListRight title=建议零售价；顶层 recommendedRetailPrice，19/19 存在但仅约 3/19 非空，值形如『￥15.70 (毛利率约80.89%)』含毛利率后缀；三枚同值键(recommendedRetailPrice/recommended_price/recommendedPrice)中取本枚"},
+    {"cn": "商品采购价口径", "path": "disPriceInfo.priceTitle", "grade": "P", "evidence": "disPriceInfo.priceTitle=商品采购价，服务端直接给出的价格口径名，命中 7/19"}
+  ]
+}

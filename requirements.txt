@@ -1,0 +1,11 @@
+# 必需：询价主链路
+requests
+cryptography
+openpyxl
+
+# 可选：扫码登录（scripts/login.py，需要含 tkinter 的 Python 3.12+）
+# qrcode[pil]
+
+# 可选：风控解锁（scripts/unlock.py，另需系统 Edge 与 curl）
+# patchright
+# pillow

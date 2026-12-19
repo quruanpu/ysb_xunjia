@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "note": "后台批处理任务模板。items 也支持直接写字符串；单项可覆盖 searchkey / sort / pages / pagesize / buttons / button_list。",
+    "with_detail": "默认 false（后台不抓详情）；需要详情时显式设为 true",
+    "workers": "每实例 HTTP 并发数"
+  },
+  "items": [
+    {"variety": "<药品名A>", "pages": 1, "sort": "销量"},
+    {"variety": "<药品名B>", "pages": 1},
+    {"variety": "<药品名C>", "searchkey": "<搜索词>", "pages": 2}
+  ],
+  "pages": 1,
+  "with_detail": false,
+  "workers": 4
+}

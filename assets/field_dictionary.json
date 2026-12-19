@@ -1,0 +1,3581 @@
+{
+  "_meta": {
+    "schema": "药师帮字段路径字典",
+    "server_field_count": 591,
+    "frontend_computed_count": 2,
+    "total_entries": 593,
+    "groups": {
+      "list_wholesales": 247,
+      "list_response_top": 14,
+      "detail": 269,
+      "filter_facet": 61,
+      "frontend_computed": 2
+    },
+    "note": "字段以分组与字段路径登记（类型/中文/来源级别）；键名大小写敏感（存在仅大小写不同的真实字段名，请使用大小写敏感 JSON 解析器）。"
+  },
+  "list_wholesales": {
+    "wholesales[].assessTagType": {
+      "type": "int",
+      "cn": "评估标签类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].drugInfoType": {
+      "type": "int",
+      "cn": "药品信息类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO": {
+      "type": "NoneType|dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].order_user": {
+      "type": "int",
+      "cn": "下单人数",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].express": {
+      "type": "bool",
+      "cn": "是否快递",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap": {
+      "type": "dict",
+      "cn": "加入/参与",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.gift": {
+      "type": "NoneType|dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.dayReachTip": {
+      "type": "NoneType|str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.validDate": {
+      "type": "str",
+      "cn": "有效日期",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.canOverStockBuySubsidiesParentWholesale": {
+      "type": "int",
+      "cn": "是否可超库存买补贴父商品",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.globuyInfo": {
+      "type": "str",
+      "cn": "团购信息",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.paramAllInOneToGetPaymentId": {
+      "type": "str",
+      "cn": "加购支付参数",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.limitMessage": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.stockAvailable": {
+      "type": "int",
+      "cn": "可售库存",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.manufacturer": {
+      "type": "str",
+      "cn": "厂家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.drugMinAmount": {
+      "type": "int",
+      "cn": "药品起购量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.subsidiesParentWholesaleMaxAmount": {
+      "type": "int",
+      "cn": "补贴父商品最大量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.nearEffectStatus": {
+      "type": "int",
+      "cn": "近效期状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.searchSecondaryMatch": {
+      "type": "bool",
+      "cn": "搜索二次匹配",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.stockStatus": {
+      "type": "str",
+      "cn": "库存状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.subsidiesParentWholesalePrice": {
+      "type": "float|int",
+      "cn": "补贴父商品价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.maxAmount": {
+      "type": "int",
+      "cn": "最大可购量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.stepCnt": {
+      "type": "list",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.joinedAmount": {
+      "type": "int",
+      "cn": "已拼数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.subsidiesParentWholesaleId": {
+      "type": "int",
+      "cn": "补贴父商品ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.deliveryType": {
+      "type": "int",
+      "cn": "配送类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.message": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.adWholesale": {
+      "type": "bool",
+      "cn": "是否广告商品",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.unit": {
+      "type": "str",
+      "cn": "单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.shortShelfLifeStatus": {
+      "type": "int",
+      "cn": "短效期状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.stockDisplay": {
+      "type": "str",
+      "cn": "库存展示文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.joinstatus": {
+      "type": "int",
+      "cn": "拼团状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.drugName": {
+      "type": "str",
+      "cn": "药品名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.isGlobal": {
+      "type": "int",
+      "cn": "是否全球购",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.step": {
+      "type": "int",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags": {
+      "type": "list",
+      "cn": "折扣标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].minamount": {
+      "type": "int",
+      "cn": "起购量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].teamBuyTogether": {
+      "type": "bool",
+      "cn": "是否拼团",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].order_amount": {
+      "type": "int",
+      "cn": "订单量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].leavetime": {
+      "type": "int",
+      "cn": "剩余时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].hourlyReach": {
+      "type": "str",
+      "cn": "小时达",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags": {
+      "type": "list",
+      "cn": "标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].originalUnit": {
+      "type": "str",
+      "cn": "原始单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].busiScopeInStore": {
+      "type": "bool",
+      "cn": "经营范围在店内",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].priceToken": {
+      "type": "str",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].brand": {
+      "type": "str",
+      "cn": "品牌",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].busiScope": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].promotion_type": {
+      "type": "int",
+      "cn": "促销类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel": {
+      "type": "NoneType|dict",
+      "cn": "批发",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].success_amount": {
+      "type": "int",
+      "cn": "成功量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerDisInfo": {
+      "type": "list",
+      "cn": "商家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].drugname": {
+      "type": "str",
+      "cn": "商品名",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].success_time": {
+      "type": "int",
+      "cn": "时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList": {
+      "type": "list",
+      "cn": "批发",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].invQuick": {
+      "type": "bool",
+      "cn": "是否开票快",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].prodDate": {
+      "type": "str",
+      "cn": "生产日期",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].unit": {
+      "type": "str",
+      "cn": "单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].purchased": {
+      "type": "bool",
+      "cn": "已购买",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].returnTagList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].deliveryProviderId": {
+      "type": "int",
+      "cn": "发货商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].sourceType": {
+      "type": "int",
+      "cn": "来源类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].is_fr_cancel": {
+      "type": "int",
+      "cn": "是否可取消",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice": {
+      "type": "dict",
+      "cn": "商品价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.priceShown": {
+      "type": "list",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.priceShown[].decimalText": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.priceShown[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.priceShown[].type": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.priceShown[].isNumber": {
+      "type": "int",
+      "cn": "是否",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.curTotalPriceShown": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.disPriceStrShown": {
+      "type": "NoneType|list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.subsidyBeforePriceShown": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.oldPriceShown": {
+      "type": "NoneType",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.totalPriceShown": {
+      "type": "NoneType",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.deliveryTagString": {
+      "type": "NoneType",
+      "cn": "配送",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.deliveryFloorString": {
+      "type": "NoneType",
+      "cn": "配送",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.maxPriceShown": {
+      "type": "NoneType|list",
+      "cn": "最大价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.needJoinCarMap": {
+      "type": "NoneType",
+      "cn": "是否需加入/参与",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].prodPlace": {
+      "type": "str",
+      "cn": "产地",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].provider_id": {
+      "type": "int",
+      "cn": "商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].start_amount": {
+      "type": "int",
+      "cn": "数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].excellentTags": {
+      "type": "list",
+      "cn": "标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].excellentTags[].color": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].excellentTags[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].excellentTags[].excellent_tag": {
+      "type": "str",
+      "cn": "标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].excellentExpress": {
+      "type": "str",
+      "cn": "优质快递",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tcmVideo": {
+      "type": "bool",
+      "cn": "是否中药视频",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].distance": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleType": {
+      "type": "int",
+      "cn": "批发类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].promotion_url2": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].normal_state": {
+      "type": "int",
+      "cn": "正常状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].sale_type": {
+      "type": "int",
+      "cn": "销售类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].drugimageurl": {
+      "type": "str",
+      "cn": "商品图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].warehouseName": {
+      "type": "str",
+      "cn": "仓库名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerType": {
+      "type": "str",
+      "cn": "商家类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].manufacturer": {
+      "type": "str",
+      "cn": "厂家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].warehouseCity": {
+      "type": "str",
+      "cn": "仓库城市",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].teamBuy_state": {
+      "type": "int",
+      "cn": "购买",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].valid_date": {
+      "type": "str",
+      "cn": "有效日期",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerId": {
+      "type": "int",
+      "cn": "商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].globuyLables": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].dis_type": {
+      "type": "int",
+      "cn": "配送类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].specNumTip": {
+      "type": "NoneType",
+      "cn": "规格数量提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].stepCnt": {
+      "type": "list",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].provider_name": {
+      "type": "str",
+      "cn": "商家名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].orderAmountPlus": {
+      "type": "str",
+      "cn": "订单数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].specification": {
+      "type": "str",
+      "cn": "规格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].isAcDrug": {
+      "type": "int",
+      "cn": "是否AC药",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].abbreviation": {
+      "type": "str",
+      "cn": "商家简称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].activitytype": {
+      "type": "int",
+      "cn": "活动类型码",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].delivery_floor": {
+      "type": "int|float",
+      "cn": "起送门槛",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList": {
+      "type": "list",
+      "cn": "标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].cn_name": {
+      "type": "str",
+      "cn": "通用中文名",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleid": {
+      "type": "int",
+      "cn": "商品批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].rec_type": {
+      "type": "int",
+      "cn": "推荐类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].promotion_url": {
+      "type": "str",
+      "cn": "促销链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].isGlobal": {
+      "type": "int",
+      "cn": "是否全球购",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].progress": {
+      "type": "float|int",
+      "cn": "进度",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].max_amount": {
+      "type": "int",
+      "cn": "最大数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].step": {
+      "type": "int",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].left_amount": {
+      "type": "int",
+      "cn": "剩余库存",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].druginfo_common_name": {
+      "type": "str",
+      "cn": "通用名",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].hideCountdown": {
+      "type": "bool",
+      "cn": "是否隐藏倒计时",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].liveStreaming": {
+      "type": "bool",
+      "cn": "是否直播",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList": {
+      "type": "list",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].urlType": {
+      "type": "int",
+      "cn": "链接类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].ellipsis": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipBgColor": {
+      "type": "str",
+      "cn": "提示颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipType": {
+      "type": "int",
+      "cn": "提示类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipMessage": {
+      "type": "str",
+      "cn": "提示提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipIcon": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipWordColor": {
+      "type": "str",
+      "cn": "提示文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].urlType": {
+      "type": "int",
+      "cn": "链接类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tagList[].ellipsis": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].tagTitle": {
+      "type": "str",
+      "cn": "标签标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].tagDesc": {
+      "type": "NoneType|str",
+      "cn": "标签描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].disLogoURL": {
+      "type": "NoneType|str",
+      "cn": "图标链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].discountTypeUrl": {
+      "type": "NoneType|str",
+      "cn": "折扣类型链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].subPayTagId": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].hollow": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].strikeThrough": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].discountType": {
+      "type": "int",
+      "cn": "折扣类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].detailList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].detailList[].title": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].detailList[].desc": {
+      "type": "NoneType|str",
+      "cn": "描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].detailList[].jumpType": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.discountTags[].detailList[].jumpTarget": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].maxamount": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].disPriceStr": {
+      "type": "str",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].minAmountDesc": {
+      "type": "dict",
+      "cn": "最小数量/金额描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].minAmountDesc.texts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].minAmountDesc.texts[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinstatus": {
+      "type": "int",
+      "cn": "拼团状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.disPriceStrShown[].decimalText": {
+      "type": "NoneType|str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.disPriceStrShown[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.disPriceStrShown[].type": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.disPriceStrShown[].isNumber": {
+      "type": "int",
+      "cn": "是否",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].promotionalAmount": {
+      "type": "int",
+      "cn": "数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].total": {
+      "type": "int",
+      "cn": "总数",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].couponDisInfoItemListNew": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].couponDisInfoItemListNew[].couponTypeName": {
+      "type": "str",
+      "cn": "券类型名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].couponDisInfoItemListNew[].couponNote": {
+      "type": "str",
+      "cn": "券",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].couponDisInfoItemListNew[].minusPrice": {
+      "type": "str",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].couponDisInfoItemListNew[].sign": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].disPrice": {
+      "type": "str",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].is_control": {
+      "type": "int",
+      "cn": "是否管控",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].control_info": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].freeshippingDesc": {
+      "type": "dict",
+      "cn": "描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].freeshippingDesc.texts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].freeshippingDesc.texts[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].freeshippingDesc.texts[].color": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].promotionalLabels": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.maxPriceShown[].decimalText": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.maxPriceShown[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.maxPriceShown[].type": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].goodsPrice.maxPriceShown[].isNumber": {
+      "type": "int",
+      "cn": "是否",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.labelName": {
+      "type": "str",
+      "cn": "标签名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.pic": {
+      "type": "NoneType",
+      "cn": "图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.fillColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabel.labelId": {
+      "type": "int",
+      "cn": "标签ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].labelName": {
+      "type": "str",
+      "cn": "标签名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].pic": {
+      "type": "NoneType|str",
+      "cn": "图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].fillColor": {
+      "type": "str|NoneType",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].borderColor": {
+      "type": "str|NoneType",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleLabelList[].labelId": {
+      "type": "int",
+      "cn": "标签ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.pointsDiscountTip": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.pointDeductPerBox": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.giftWholesaleId": {
+      "type": "int",
+      "cn": "ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.drugName": {
+      "type": "str",
+      "cn": "药品名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.drugUnit": {
+      "type": "str",
+      "cn": "药品单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.providerId": {
+      "type": "int",
+      "cn": "商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.factoryName": {
+      "type": "str",
+      "cn": "厂家名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.logo": {
+      "type": "str",
+      "cn": "图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.validDate": {
+      "type": "str",
+      "cn": "有效日期",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.remainAmount": {
+      "type": "int",
+      "cn": "数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.purchaseQualified": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.giftType": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.giftMinCountList": {
+      "type": "list",
+      "cn": "最小数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].giftWholesaleInfoDTO.stairsGiftCountList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.gift.leftAmount": {
+      "type": "int",
+      "cn": "剩余数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.gift.giftType": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.gift.minCntSteps": {
+      "type": "list",
+      "cn": "最小",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.gift.giftCntSteps": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.subsidiesOverLimitTip": {
+      "type": "str",
+      "cn": "补贴提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wholesaleAmount": {
+      "type": "int",
+      "cn": "批发数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].alreadysales": {
+      "type": "int",
+      "cn": "已销量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].teambuyTogether": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].state": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].leaveBeginTime": {
+      "type": "int",
+      "cn": "时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tips1": {
+      "type": "str",
+      "cn": "提示1",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].tips2": {
+      "type": "str",
+      "cn": "提示2",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].wsTags[].ellipsis": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerDisInfo[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerDisInfo[].hollow": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerDisInfo[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].deliveryPlace": {
+      "type": "str",
+      "cn": "配送产地",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].endUrl": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].type": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.tipList[].value": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerDisInfo[].strikeThrough": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerCoupon": {
+      "type": "dict",
+      "cn": "商家券",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerCoupon.strikeThrough": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerCoupon.bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerCoupon.hollow": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].providerCoupon.word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "wholesales[].joinCarMap.deliveryAmount": {
+      "type": "int",
+      "cn": "配送数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    }
+  },
+  "list_response_top": {
+    "totalCostPre": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "buttons": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "recommendId": {
+      "type": "int",
+      "cn": "ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "takepart": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "newLogic": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "totalPage": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "queryNum": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "stateValue": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "sampleSackWs": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "similarWholesale": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "inwares": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "bulkOrderInquiryEntry": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "parse_hits": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter_obj": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    }
+  },
+  "detail": {
+    "detail.promotionalPrice": {
+      "type": "str",
+      "cn": "促销价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleCashBack": {
+      "type": "NoneType",
+      "cn": "批发返现",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.allowProvJump": {
+      "type": "bool",
+      "cn": "是否允许",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].ellipsis": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsTagList[].urlType": {
+      "type": "int",
+      "cn": "链接类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.minamount": {
+      "type": "int",
+      "cn": "起购量",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.providerlogo": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.recommended_price": {
+      "type": "str",
+      "cn": "推荐价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.areaName": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.price": {
+      "type": "str",
+      "cn": "采购价",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.saleinfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.saleinfo.records": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.saleinfo.num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.saleinfo.count": {
+      "type": "str",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.hide_sale_amt": {
+      "type": "int",
+      "cn": "是否隐藏销售",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.state": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.busiScopeInStore": {
+      "type": "bool",
+      "cn": "经营范围在店内",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.bundlingNoCouponInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.recommendedPrice": {
+      "type": "str",
+      "cn": "建议价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.videoType": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.old_price": {
+      "type": "str",
+      "cn": "原价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.storeCouponAvailableNote": {
+      "type": "str",
+      "cn": "店铺券",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.userAssessGrade": {
+      "type": "str",
+      "cn": "用户",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList": {
+      "type": "list",
+      "cn": "批发",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].labelName": {
+      "type": "str",
+      "cn": "标签名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].pic": {
+      "type": "NoneType",
+      "cn": "图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].fillColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabelList[].labelId": {
+      "type": "int",
+      "cn": "标签ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.userAssess": {
+      "type": "str",
+      "cn": "用户",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.productDetailTips": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.fromBillionsSubsidy": {
+      "type": "bool",
+      "cn": "百亿补贴",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.giftDisInfo": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.gloalTaxTips": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.deliverType": {
+      "type": "NoneType",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.tax": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.place": {
+      "type": "NoneType",
+      "cn": "产地",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.logo": {
+      "type": "NoneType",
+      "cn": "图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.logoBig": {
+      "type": "NoneType",
+      "cn": "图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.globalInfo.arriveTime": {
+      "type": "NoneType",
+      "cn": "时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.discountTags": {
+      "type": "list",
+      "cn": "折扣标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.excellentTags": {
+      "type": "list",
+      "cn": "标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.deliveryDesc": {
+      "type": "NoneType",
+      "cn": "配送描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wsInfoList": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.encryptDrugId": {
+      "type": "str",
+      "cn": "加密药品ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.disPriceInfo": {
+      "type": "NoneType",
+      "cn": "价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.tcmProdPlace": {
+      "type": "str",
+      "cn": "产地",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.showProviderEntrance": {
+      "type": "bool",
+      "cn": "是否显示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.lastImgIsTcmCert": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.push_ad_jump": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.have_invoice": {
+      "type": "str",
+      "cn": "是否有发票",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.note": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.total": {
+      "type": "int",
+      "cn": "总数",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.leavetime": {
+      "type": "int",
+      "cn": "剩余时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.leaveBeginTime": {
+      "type": "int",
+      "cn": "时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.state": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.hideCountdown": {
+      "type": "bool",
+      "cn": "是否隐藏倒计时",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.tips1": {
+      "type": "str",
+      "cn": "提示1",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.seckill.tips2": {
+      "type": "str",
+      "cn": "提示2",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.normal_state": {
+      "type": "int",
+      "cn": "正常状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.chainPrice": {
+      "type": "str",
+      "cn": "整件价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.productInfoTips": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.fastDeliveryFlag": {
+      "type": "str",
+      "cn": "标志",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.warehouseCity": {
+      "type": "str",
+      "cn": "仓库城市",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.videoUrl": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.midPack": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.expireDate": {
+      "type": "str",
+      "cn": "有效期至",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.proName": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.delivery_policy": {
+      "type": "str",
+      "cn": "配送",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.showFavorite": {
+      "type": "bool",
+      "cn": "是否显示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.push_ad_url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.medicalInsurance": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.freeshippingDisInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.is_control": {
+      "type": "int",
+      "cn": "是否管控",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholePack": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.alreadyInware": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.drugExtType": {
+      "type": "int",
+      "cn": "药品类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.videoCutList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleid": {
+      "type": "int",
+      "cn": "商品批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.isFlagShipStore": {
+      "type": "bool",
+      "cn": "是否旗舰店",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.promotionalLabels": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.discovery": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.tcmCertTips": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.isGlobal": {
+      "type": "int",
+      "cn": "是否全球购",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.deliveryTag": {
+      "type": "NoneType",
+      "cn": "配送",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.fastDeliveryDesc": {
+      "type": "str",
+      "cn": "描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap": {
+      "type": "dict",
+      "cn": "加入/参与",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.gift": {
+      "type": "NoneType",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.validDate": {
+      "type": "str",
+      "cn": "有效日期",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.canOverStockBuySubsidiesParentWholesale": {
+      "type": "int",
+      "cn": "是否可超库存买补贴父商品",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.globuyInfo": {
+      "type": "str",
+      "cn": "团购信息",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.stepPrice": {
+      "type": "list",
+      "cn": "步长价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.paramAllInOneToGetPaymentId": {
+      "type": "str",
+      "cn": "加购支付参数",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.limitMessage": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.stockAvailable": {
+      "type": "int",
+      "cn": "可售库存",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.joinedChainAmount": {
+      "type": "int",
+      "cn": "数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.manufacturer": {
+      "type": "str",
+      "cn": "厂家",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.drugMinAmount": {
+      "type": "int",
+      "cn": "药品起购量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.subsidiesParentWholesaleMaxAmount": {
+      "type": "int",
+      "cn": "补贴父商品最大量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.nearEffectStatus": {
+      "type": "int",
+      "cn": "近效期状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList": {
+      "type": "list",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].urlType": {
+      "type": "int",
+      "cn": "链接类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipList[].ellipsis": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.stockStatus": {
+      "type": "str",
+      "cn": "库存状态(有货/紧缺)",
+      "cn_source": "前端bundle文案",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.subsidiesParentWholesalePrice": {
+      "type": "float",
+      "cn": "补贴父商品价格",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.maxAmount": {
+      "type": "int",
+      "cn": "最大可购量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.stepCnt": {
+      "type": "list",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipBgColor": {
+      "type": "str",
+      "cn": "提示颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.preferredReconciliationTipText": {
+      "type": "str",
+      "cn": "提示文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipType": {
+      "type": "int",
+      "cn": "提示类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.joinedAmount": {
+      "type": "int",
+      "cn": "已拼数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.subsidiesParentWholesaleId": {
+      "type": "int",
+      "cn": "补贴父商品ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.deliveryType": {
+      "type": "int",
+      "cn": "配送类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tax": {
+      "type": "float",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.message": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipMessage": {
+      "type": "str",
+      "cn": "提示提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.unit": {
+      "type": "str",
+      "cn": "单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.shortShelfLifeStatus": {
+      "type": "int",
+      "cn": "短效期状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.stockDisplay": {
+      "type": "str",
+      "cn": "库存展示文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.joinstatus": {
+      "type": "int",
+      "cn": "拼团状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.drugName": {
+      "type": "str",
+      "cn": "药品名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.isGlobal": {
+      "type": "int",
+      "cn": "是否全球购",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.joinChainStatus": {
+      "type": "int",
+      "cn": "加入/参与状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipIcon": {
+      "type": "str",
+      "cn": "提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.step": {
+      "type": "int",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.discountTags": {
+      "type": "list",
+      "cn": "折扣标签",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.joinCarMap.tipWordColor": {
+      "type": "str",
+      "cn": "提示文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.picUrl": {
+      "type": "str",
+      "cn": "图片链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.isChineseMedicine": {
+      "type": "int",
+      "cn": "是否中药",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.recommendedRetailPrice": {
+      "type": "str",
+      "cn": "建议零售价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pictureList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pictureList[].url": {
+      "type": "str",
+      "cn": "链接",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesalename": {
+      "type": "str",
+      "cn": "商品名称",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel": {
+      "type": "dict",
+      "cn": "批发",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.labelName": {
+      "type": "str",
+      "cn": "标签名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.textColor": {
+      "type": "str",
+      "cn": "文案颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.pic": {
+      "type": "NoneType",
+      "cn": "图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.fillColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.borderColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.wholesaleId": {
+      "type": "int",
+      "cn": "批发ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaleLabel.labelId": {
+      "type": "int",
+      "cn": "标签ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.provider_inware_sold2": {
+      "type": "str",
+      "cn": "商家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.asktype": {
+      "type": "str",
+      "cn": "询价类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.hasSaomaEvent": {
+      "type": "str",
+      "cn": "是否有",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.isTcm": {
+      "type": "bool",
+      "cn": "是否中药",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.disType": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.bgColor": {
+      "type": "str",
+      "cn": "颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.tagId": {
+      "type": "int",
+      "cn": "标签ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.tagTitle": {
+      "type": "str",
+      "cn": "标签标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.tagName": {
+      "type": "str",
+      "cn": "标签名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.word": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.subPayInfo.tagDesc": {
+      "type": "str",
+      "cn": "标签描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.push_ad_title": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.unitedAssessGradeColor": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.prodDate": {
+      "type": "str",
+      "cn": "生产日期",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.commonName": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.showDrugDesc": {
+      "type": "bool",
+      "cn": "是否显示描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.drugimageurl": {
+      "type": "str",
+      "cn": "商品图片",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.manufacturer": {
+      "type": "str",
+      "cn": "厂家",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.indicationTitle": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.medicareCode": {
+      "type": "str",
+      "cn": "编码",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.certificateFiles": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.authFactory": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.otc": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.licFactory": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.drugNoteTips": {
+      "type": "str",
+      "cn": "药品",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.otcContent": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.approval": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.specification": {
+      "type": "str",
+      "cn": "包装规格",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.drugname": {
+      "type": "str",
+      "cn": "商品名",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.packFactory": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.adverse_reactions": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.component": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.routeid": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.guidemess": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.contraind": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.cnName": {
+      "type": "str",
+      "cn": "通用中文名",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.certificates": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.drugreports": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.traceCodeTip": {
+      "type": "str",
+      "cn": "编码提示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.indication": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.druginfo.medicare": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.unit": {
+      "type": "str",
+      "cn": "单位",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.unitedAssess": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.showReport": {
+      "type": "bool",
+      "cn": "是否显示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.userAssessGradeColor": {
+      "type": "str",
+      "cn": "用户颜色",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.agreeRiskyTips": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.areaDeliveryNote": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.providerFullName": {
+      "type": "str",
+      "cn": "商家名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.is_im": {
+      "type": "bool",
+      "cn": "是否",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.providerId": {
+      "type": "int",
+      "cn": "商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.drugLogo": {
+      "type": "str",
+      "cn": "药品图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.providerLogo": {
+      "type": "str",
+      "cn": "商家图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imInfo.providerName": {
+      "type": "str",
+      "cn": "商家名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providertype": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.streetId": {
+      "type": "int",
+      "cn": "ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.promotionalAmount": {
+      "type": "int",
+      "cn": "数量/金额",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.deliveryProviderName": {
+      "type": "str",
+      "cn": "配送名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.purchaseBuyTogetherAccess": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.sale_type": {
+      "type": "int",
+      "cn": "销售类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providerAssess": {
+      "type": "list",
+      "cn": "商家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providerAssess[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providerAssess[].value": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.imagelist": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.batchId": {
+      "type": "str",
+      "cn": "批次ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.acDrugPurchaseTip": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.videoList": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.providerId": {
+      "type": "int",
+      "cn": "商家ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.business_type": {
+      "type": "int",
+      "cn": "业务类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.provider_inware_sold": {
+      "type": "str",
+      "cn": "商家",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.showJoinCarStatus": {
+      "type": "int",
+      "cn": "是否显示加入/参与状态",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.showCorrection": {
+      "type": "bool",
+      "cn": "是否显示",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.onlyElc": {
+      "type": "bool",
+      "cn": "是否仅电子",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.specialOfferLabelInfo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.wholesaletime": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.alreadySold": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.extend_desc": {
+      "type": "str",
+      "cn": "描述",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.isAcDrug": {
+      "type": "int",
+      "cn": "是否AC药",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.acDrugPurchaseStatus": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.activitytype": {
+      "type": "int",
+      "cn": "活动类型码",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providername": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.favor": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList": {
+      "type": "dict",
+      "cn": "商品资质信息(title驱动)",
+      "cn_source": "服务端title/字段语义",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].title": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].content": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].content[].texts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].content[].texts[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].opt": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListRight[].opt.type": {
+      "type": "int",
+      "cn": "类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListBottom": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListBottom[].title": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListBottom[].content": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListBottom[].content[].texts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListBottom[].content[].texts[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListLeft": {
+      "type": "list",
+      "cn": "药品剩余",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListLeft[].title": {
+      "type": "str",
+      "cn": "标题",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListLeft[].content": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListLeft[].content[].texts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.pcWsInfoList.drugInfoListLeft[].content[].texts[].text": {
+      "type": "str",
+      "cn": "文案",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.providerid": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.varietyCouponInfo": {
+      "type": "dict",
+      "cn": "券",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.varietyCouponInfo.couponTypeGroupId": {
+      "type": "int",
+      "cn": "券类型ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.varietyCouponInfo.couponTypeGroupIds": {
+      "type": "list",
+      "cn": "券类型",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.imageurl": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.priceWithoutTax": {
+      "type": "str",
+      "cn": "未税价",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.step": {
+      "type": "int",
+      "cn": "步长",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.drugId": {
+      "type": "int",
+      "cn": "药品ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "detail.chainPriceWithoutTax": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "detail.unitedAssessGrade": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    }
+  },
+  "filter_facet": {
+    "filter.flattenFilters": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].categoryName": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].categoryKey": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list[].selected": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list[].value": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list[].isLeyoProvider": {
+      "type": "bool",
+      "cn": "是否",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].multiSelect": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].defaultDisplayNum": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].displayStyle": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].showNum": {
+      "type": "bool",
+      "cn": "是否显示数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].searchEnabled": {
+      "type": "bool",
+      "cn": "搜索",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.flattenFilters[].list[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.sorts": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.sorts[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.sorts[].value": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.sorts[].hasIcon": {
+      "type": "bool",
+      "cn": "是否有",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].categoryName": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].categoryKey": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].list": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].list[].selected": {
+      "type": "bool",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].list[].value": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.folderFilters[].list[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.costTime": {
+      "type": "str",
+      "cn": "时间",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.letterFactories": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.letterFactories[].letter": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.letterFactories[].factories": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.letterFactories[].factories[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.letterFactories[].factories[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.specs": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.specs[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.specs[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.tcmGradeNames": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.tcmProdPlaces": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.purchaseLimitFloors": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.purchaseLimitFloors[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.purchaseLimitFloors[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo": {
+      "type": "dict",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo.level": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo.classify_name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo.classify_id": {
+      "type": "int",
+      "cn": "ID",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo.count": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.mostCountLevelTwo.classify_logo": {
+      "type": "str",
+      "cn": "图标",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.factories": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.factories[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.factories[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.validMonthFloors": {
+      "type": "list",
+      "cn": "有效",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.validMonthFloors[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.validMonthFloors[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].favor": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].num": {
+      "type": "int",
+      "cn": "数量",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].pid": {
+      "type": "int",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].abbreviation": {
+      "type": "str",
+      "cn": "商家简称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.providers[].deliverPolicy": {
+      "type": "str",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.activityTypes": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    },
+    "filter.activityTypes[].name": {
+      "type": "str",
+      "cn": "名称",
+      "cn_source": "字段名直译参考(非权威,仅供理解)",
+      "field_source": "服务端响应"
+    },
+    "filter.activityTypes[].nums": {
+      "type": "list",
+      "cn": null,
+      "cn_source": "未获中文(结构位/空值/无法直译)",
+      "field_source": "服务端响应"
+    }
+  },
+  "frontend_computed": {
+    "goodsPrice.priceShown[].text/decimalText": {
+      "source": "服务端下发密文，前端用固定 key 的 AES-128-ECB-Pkcs7 解密（明文为展示串，不可当价格值）",
+      "status": "goodsPrice 密文是反爬混淆字段，不可当价格值；价格以 priceToken 明文为准",
+      "cn": "展示价(服务端冗余,非UI价格来源)"
+    },
+    "progress/disPriceStr/orderAmountPlus/minAmountDesc.texts[].text": {
+      "source": "服务端原始响应字段",
+      "status": "服务端原始响应字段"
+    }
+  }
+}

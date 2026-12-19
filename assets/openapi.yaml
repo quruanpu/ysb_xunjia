@@ -1,0 +1,376 @@
+openapi: 3.1.0
+info:
+  title: 药师帮 dian.ysbang.cn 供应商采购 API 契约
+  version: 2.0.0
+  description: |
+    面向 Agent 与开发者的接口契约。字段字典见 assets/field_dictionary.json（591 服务端字段 + 2 前端边界）。
+    本契约覆盖接口与字段契约；风控滑块需浏览器现场拖动（见 references/risk-control.md）。
+    会话凭证获取走扫码登录：python scripts/login.py --reuse（tkinter 窗口，不启动浏览器）。
+    完整使用手册见 SKILL.md。
+servers:
+  - url: https://dian.ysbang.cn
+    description: 生产环境（搜索/询价主域）
+
+tags:
+  - name: 会话
+  - name: 基础
+  - name: 搜索
+  - name: 筛选
+  - name: 详情
+  - name: 价格
+  - name: 风控
+  - name: 店铺
+
+paths:
+  /wholesale-drug/sales/getWholesaleList/v4270:
+    post:
+      tags: [搜索]
+      summary: 搜索列表（核心询价接口）
+      description: |
+        响应 {code:'40001',data:{i:true,o:base64}}；i=true 时 o 为 AES-128-ECB(key=MD5('BhCLxFfFhd12K4qRGPfy')[:16].upper()) 加密+gzip。
+        解密后明文含 wholesales[]（247 字段路径）。客户端：executor/ysb_api.py YsbClient.search()。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: 明文解密后结构
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+
+  /wholesale-drug/sales/getSearchFiltersForPc/v5400:
+    post:
+      tags: [筛选]
+      summary: 筛选选项（明文直调，无解密）
+      description: |
+        纯 HTTP 明文返回。flattenFilters 含 provider/factory/spec 类目，另有 folderFilters、sorts。
+        提取 value 供 buttonList 使用：flattenFilters[].list[].value。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [searchkey, platform, version]
+              properties:
+                searchkey: {type: string, example: 阿莫西林}
+                page: {type: integer, default: 1, description: 非必须，默认 1}
+                platform: {type: string, example: pc}
+                version: {type: string, example: 6.7.0}
+                ex: {type: string, description: 时间戳+origin+OS+路由+加载时间+now}
+                ex1: {type: string, description: 10位随机}
+      responses:
+        '200':
+          description: 明文筛选选项
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FiltersResponse'
+
+  /wholesale-drug/sales/facetWholesaleList/v4270:
+    post:
+      tags: [筛选]
+      summary: 分面聚合（活动类型/商家/厂家/规格动态计数）
+      description: 点击筛选后触发。响应明文含 activityTypes/providers/factories/specs/validMonthFloors 等 61 字段路径。
+      responses:
+        '200':
+          description: 明文分面数据
+          content:
+            application/json:
+              schema: {type: object, description: 61 字段路径，见 assets/field_dictionary.json}
+
+  /wholesale-drug/sales/getPreferenceDetail/v5280:
+    post:
+      tags: [详情]
+      summary: 商品详情全字段
+      description: |
+        请求 {wholesaleid, showRecentlyPurchasedFlag, isClinic, scene:[0], adConfigId}；响应 data 明文约 120 顶层字段。
+        中文说明书/标题取 data.pcWsInfoList.{drugInfoListLeft,drugInfoListRight,drugInfoListBottom}[].title。
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [wholesaleid]
+              properties:
+                wholesaleid: {type: integer, example: 1467271658}
+                showRecentlyPurchasedFlag: {type: integer, example: 0}
+                isClinic: {type: integer, example: 0}
+                scene: {type: array, items: {type: integer}, example: [0]}
+                adConfigId: {type: integer, example: 0}
+      responses:
+        '200':
+          description: 详情明文（269 字段路径）
+
+  /wholesale-drug/verify/checkCaptchaResult:
+    post:
+      tags: [风控]
+      summary: 会话放行（提交当次真 validate 解除 40060）
+      description: |
+        服务端 40060 是会话状态机裁决；放行必须由本接口提交驱动（只拿真 validate 不提交仍 40060）。
+        提交要求：浏览器现场拖动当次生成的 validate + 同会话 cookie(rcfp+Token) + 完整 10 字段 body。
+        假值/占位/空值/伪造格式/过期重放均无效；当次真 body + 同会话纯 HTTP 提交返回 40001。
+        工具：captcha/unlock_and_export.py（现场拖动→提交→导出会话→纯 HTTP 自验证）。
+        接口契约见本文件与 references/api-contract.md；风控机制见 references/risk-control.md。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [platform, version, ua, ex, trafficType, ex1, key, type, validate, token]
+              description: |
+                完整 10 字段 body：platform/version/ua/ex/trafficType/ex1
+                /key/type/validate/token。key 为加密串非固定值。
+              properties:
+                platform: {type: string, example: pc}
+                version: {type: string, example: 6.7.0}
+                ua: {type: string, description: 浏览器 UA 标识串, example: Chrome159}
+                ex: {type: string, description: 时间戳+来源+OS+路由名}
+                trafficType: {type: integer, example: 1}
+                ex1: {type: string, description: 附加串（通常为空）}
+                key: {type: string, description: 当次加密串（非固定业务标识）, example: "<encrypted-key>"}
+                type: {type: string, enum: [WS_QUERY, WS_QUERY_USER], description: 场景类型, example: WS_QUERY_USER}
+                token: {type: string, description: 会话级 body token（与 cookie Token 同会话）}
+                validate: {type: string, description: 必填：当次真 validate（CN31_ 前缀）；假值/过期值无效, example: CN31_<base64>_v_i_1}
+      responses:
+        '200':
+          description: 放行结果（仅当次真值+同会话才 result:true）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: {type: string, example: "40001"}
+                  message: {type: string, example: 验证通过，请继续操作}
+                  data:
+                    type: object
+                    properties:
+                      result: {type: boolean, example: true}
+
+  /wholesale-drug/sales/calculateGoodsPrice:
+    post:
+      tags: [价格]
+      summary: 按数量算价
+      description: 入参 {priceToken, cnt, deliveryInfoData}。核心价格从 priceToken(protobuf) 本地解码（scripts/ysb/price.py 的 PriceDecoder.price_from_token，跨请求稳定=唯一权威）；返回的 priceShown 是按请求随机化的反爬混淆字段（固定 key 的 AES-128-ECB 解密只得到混淆展示串），不可当价格值。统一入口 YsbClient.price_view(row)。见 references/crypto-and-price.md。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [priceToken]
+              properties:
+                priceToken: {type: string}
+                cnt: {type: integer, example: 1}
+                deliveryInfoData: {type: object}
+      responses:
+        '200':
+          description: 算价结果
+          content:
+            application/json:
+              schema: {type: object, description: 含 priceShown/deliveryFeeShown 等}
+
+  /commons-api/api/common/getSystemTime:
+    post:
+      tags: [基础]
+      summary: 获取服务端时间
+      responses:
+        '200':
+          description: 服务端毫秒时间
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: {type: string, example: "40001"}
+                  data:
+                    type: object
+                    properties:
+                      systemTimeMillis: {type: integer}
+
+  /ysb-user/api/auth/confirmCaptchaCode:
+    post:
+      tags: [会话]
+      summary: 扫码登录前置（返回易盾 PC_LOGIN 配置）
+      description: 扫码登录全链路见 references/login.md。脚本 scripts/login.py 自造窗口封装。
+      responses:
+        '200':
+          description: 易盾 PC_LOGIN 配置
+          content:
+            application/json:
+              schema:
+                type: object
+                description: "data 含 yiDunTypeId/key/captchaCodeType"
+
+  /ysb-user/api/qr/getQrLoginInfo:
+    get:
+      tags: [会话]
+      summary: 获取二维码 → {qrLoginId, url}
+      responses:
+        '200':
+          description: qrLoginId + 二维码URL
+          content:
+            application/json:
+              schema: {type: object, properties: {qrLoginId: {type: string}, url: {type: string}}}
+
+  /ysb-user/api/qr/qrLoginStatus:
+    get:
+      tags: [会话]
+      summary: 轮询登录态（每3.1s，qrLoginId固定，ex1随机）
+      description: data 三态：2=未扫码 / 3=已失效 / 1=成功。Token 由 APP 确认时服务端写会话，不在响应体。
+      responses:
+        '200':
+          description: 轮询状态
+          content:
+            application/json:
+              schema: {type: object, properties: {code: {type: string, example: '40001'}, message: {type: string}, data: {type: integer, enum: [1,2,3]}}}
+
+  /ysb-user/api/store/getHintForChangeStore/v4440:
+    post:
+      tags: [店铺]
+      summary: 切店 Step1 - 获取切换提示
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetStoreId, token]
+              properties:
+                targetStoreId: {type: integer, description: 目标药店 storeId}
+                token: {type: string}
+      responses:
+        '200':
+          description: 切换提示信息
+          content:
+            application/json:
+              schema: {type: object}
+  /ysb-user/api/store/joinDrugStore/v5260:
+    post:
+      tags: [店铺]
+      summary: 切店 Step2 - 执行切换（会话级）
+      description: 切换后搜索体不含 storeId，服务端按会话决定价格/权限/券。详见 references/params.md。
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [operationType, storeInfo, token]
+              properties:
+                operationType: {type: integer, example: 1}
+                userName: {type: string, description: 执行切换的账号名（可选）}
+                storeInfo:
+                  type: object
+                  properties:
+                    storeId: {type: integer, description: 目标药店 storeId}
+                    address: {type: string}
+                    storeTitle: {type: string}
+                token: {type: string}
+      responses:
+        '200':
+          description: 切换结果
+          content:
+            application/json:
+              schema: {type: object}
+
+  /ysb-user/api/user/getUserInfoForPC:
+    get:
+      tags: [会话]
+      summary: 当前登录用户信息（登录器远端校验凭证有效性）
+      description: |
+        scripts/login.py 用它做凭证远端校验：带 cookie 头请求，code 非 40001 判为已过期。
+        扫码成功后也用它丰富 user 字段（失败不影响登录）。
+      responses:
+        '200':
+          description: 用户信息
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: {type: string, example: '40001'}
+                  message: {type: string}
+                  data: {type: object, description: 含 userId / userName / nickName / storeinfos 等}
+
+components:
+  schemas:
+    SearchRequest:
+      type: object
+      required: [searchkey, platform, version, o]
+      properties:
+        platform: {type: string, enum: [pc], example: pc}
+        version: {type: string, example: "6.7.0"}
+        searchkey: {type: string, description: 关键词/厂家/批准文号纯号(去"国药准字"前缀), example: 阿莫西林}
+        page: {type: integer, default: 1, description: 非必须，默认 1}
+        pagesize: {type: string, default: "60", description: 非必须，默认 60}
+        sort: {type: string, enum: [默认, 月店数, 销量], description: 服务端排序，前端零计算，无升降序参数}
+        firstSearch: {type: boolean, description: 首搜true，翻页false}
+        stateValue: {type: string, description: 服务端回填值，翻页必须沿用上一页响应值；YsbClient.search 已内置自动接续}
+        token: {type: string, description: 可选：会话级 body token；登录态由 cookie Token 或 body token 二选一（两者都无 → 40020）}
+        o: {type: string, description: AES-ECB(base64)签名，服务端不严格校验内容，只需格式合法}
+        ex: {type: string, description: 时间+origin+OS(UA)+路由名+moduleLoadTime+now}
+        ex1: {type: string, description: 10位随机}
+        trafficType: {type: integer, description: 搜索=1，登录=0}
+        buttonList:
+          type: array
+          description: 维度筛选（商家/厂家/规格/限购），值取 getSearchFiltersForPc.flattenFilters[].list[].value
+          items:
+            type: object
+            properties:
+              key: {type: string, enum: [provider, factory, spec]}
+              valueStatus:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    status: {type: integer, example: 1}
+                    value: {type: string, description: 选项 value 原样 JSON 串或文本}
+        buttons:
+          type: array
+          description: 快捷标签（与 buttonList/sort 正交，可叠加取交集）
+          items:
+            type: object
+            properties:
+              key: {type: string, description: "服务端按词动态下发（如 freeShipping/minAmount1/isTraceCode/validMonthOption 等），以响应 buttons 数组为准；见 references/params.md"}
+              valueStatus:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    value: {type: string, example: "0"}
+                    status: {type: integer, example: 1}
+    SearchResponse:
+      type: object
+      description: 为解密后明文结构（非原始加密响应）
+      properties:
+        queryNum: {type: integer, description: 命中总数（随数据变化）}
+        totalPage: {type: integer, example: 485}
+        page: {type: integer}
+        stateValue: {type: string, description: 翻页回填值，跨页会变}
+        wholesales:
+          type: array
+          items: {type: object, description: 247 字段路径，详见 assets/field_dictionary.json}
+    FiltersResponse:
+      type: object
+      properties:
+        flattenFilters:
+          type: array
+          items:
+            type: object
+            properties:
+              categoryName: {type: string, description: 中文（商家/厂家/规格/限购数量）}
+              categoryKey: {type: string, description: 筛选类目 key（provider/factory/spec）}
+              list: {type: array, items: {type: object, properties: {name: {type: string}, value: {type: string}}}}
+        sorts:
+          type: array
+          items:
+            type: object
+            properties:
+              name: {type: string, enum: [默认排序, 月销店数, 销量]}
+              value: {type: string, enum: [默认, 月店数, 销量]}
+              hasIcon: {type: boolean, description: 仅装饰，无升降序功能}

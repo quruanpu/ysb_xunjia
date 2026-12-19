@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "note": "v1 核心表基线快照。v2 的 CORE_COLUMNS / CORE_COLUMNS_CN 必须与此逐字一致（selftest 第 14 项校验）。v2 追加的 9 列见 inquiry.APPEND_COLUMNS，不在此基线内。2026-12-18 基线修订（DEC-012）：provider / specification / price_display 三列表头按「用户指定名/前端实证名」双写，列名与列序不变。",
+    "source": "ysb-inquiry v1 executor/inquiry.py CORE_COLUMNS / CORE_COLUMNS_CN"
+  },
+  "columns": [
+    "spider_batch", "variety", "searchkey", "rank_in_page", "page",
+    "wholesaleid", "drugname", "manufacturer", "provider", "specification",
+    "brand", "price_display", "price_origin", "price_discount", "price_step",
+    "valid_date", "promotion_type", "tag_text", "detail_code",
+    "detail_approval", "detail_expireDate", "detail_prodDate",
+    "detail_medicare_code", "detail_medicare_type", "detail_midPack",
+    "detail_wholePack"
+  ],
+  "columns_cn": {
+    "spider_batch": "采集批次号",
+    "variety": "品种",
+    "searchkey": "搜索词",
+    "rank_in_page": "页内序号",
+    "page": "页码",
+    "wholesaleid": "批发商品ID",
+    "drugname": "商品名",
+    "manufacturer": "厂家",
+    "provider": "店铺名称/商家名称",
+    "specification": "商品规格/包装规格",
+    "brand": "品牌",
+    "price_display": "挂网价(元)/当前价(元)",
+    "price_origin": "原价",
+    "price_discount": "折后价",
+    "price_step": "阶梯价",
+    "valid_date": "有效期",
+    "promotion_type": "活动类型",
+    "tag_text": "标签",
+    "detail_code": "详情状态码",
+    "detail_approval": "批准文号(详情)",
+    "detail_expireDate": "有效期至(详情)",
+    "detail_prodDate": "生产日期(详情)",
+    "detail_medicare_code": "医保代码(详情)",
+    "detail_medicare_type": "医保类型(详情)",
+    "detail_midPack": "中包装(详情)",
+    "detail_wholePack": "整件装(详情)"
+  }
+}

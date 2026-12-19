@@ -1,0 +1,61 @@
+{
+  "name": "yaoshibang-inquiry-assistant",
+  "name_display": "药师帮询价助手",
+  "version": "2.5.0",
+  "description": "药师帮询价助手——帮助商家前端询价，使用需官方账号，按官方鉴权！调用药师帮（dian.ysbang.cn）B2B 采购站的官方接口做商品询价：搜索/筛选（商家·厂家·规格·快捷标签）/排序/翻页/详情/权威价格解码/导出五表 xlsx/批量后台询价/40060 风控滑块解锁。登录与询价全程走官方接口按官方鉴权，仅滑块需浏览器现场拖动。",
+  "layers": [
+    {
+      "id": "main",
+      "path": "SKILL.md",
+      "role": "L1 入口层：能力边界 + 路由表 + 快速上手 + 鉴权声明；细节接口契约/参数/风控/字段按需载入 references/"
+    },
+    {
+      "id": "entry-refs",
+      "path": "references/",
+      "role": "L1 按需参考：api-contract / params / crypto-and-price / login / risk-control / batch / fields / troubleshooting，由 SKILL.md 路由表指引"
+    },
+    {
+      "id": "scripts",
+      "path": "scripts/",
+      "role": "L2 执行层：ysb 包（config/client/price/crypto/credential/facets/inquiry/export/batch/errors）+ 顶层脚本 cli/login/unlock/gap/doctor/selftest；纯标准库+requests+cryptography+openpyxl"
+    },
+    {
+      "id": "assets",
+      "path": "assets/",
+      "role": "数据资产层（解耦、可增删查改）：field_dictionary(主字典) / field_dictionary_extra / field_dictionary_frontend(A/B/V/N/X 实证表头) / detail_manual_fields(说明书清单) / derived_fields(派生列清单) / openapi.yaml / stores.json / tasks.example.json"
+    },
+    {
+      "id": "tests",
+      "path": "tests/",
+      "role": "验证层：offline 单测（价格/加密/凭据/导出/派生/架构）+ baseline 列快照 + 文件清单 manifest.json，配合 scripts/selftest.py 20 项门禁"
+    },
+    {
+      "id": "version",
+      "path": "version/",
+      "role": "L5 版本维护层：VERSION.md（版本事实）+ MAINTENANCE.md（目录/层级/依赖/更新，含 GitHub-web 发布源与 hosts 钉 IP）+ PRINCIPLES.md（构建原则）；运行时只读不更新"
+    }
+  ],
+  "data_boundary": {
+    "built_in": ["SKILL.md", "manifest.json", "README.md", "CHANGELOG.md", "references/", "scripts/", "assets/", "tests/", "version/", "requirements.txt", "LICENSE"],
+    "external": "凭证与运行时数据在用户区：Windows %LOCALAPPDATA%\\ysb-operations-query\\（可用环境变量 YSB_OPERATIONS_HOME 覆盖为绝对路径）；数据在此，技能更新不覆盖",
+    "generated": "运行时输出 xlsx / .runtime/（验证码、解锁会话、bg 日志）/ __pycache__；均可重建，不进包",
+    "rule": "换一台机器就变的东西（凭证、Cookie、输出文件、店铺ID），不进技能包"
+  },
+  "auth": {
+    "principle": "帮助商家前端询价，使用需官方账号，按官方鉴权",
+    "login": "药师帮官方扫码登录（tkinter 二维码窗口，唯一人工步）；账号权限/店铺绑定由官方服务端决定",
+    "agent_policy": "Agent 不索要、不代填、不落盘明文 token/密码；凭证由各登录器自管，写入用户区受权限保护",
+    "risk": "40060 风控为平台侧行为校验；search 与 detail 是两条独立闸门，详见 references/risk-control.md"
+  },
+  "os": {
+    "capability": "纯 HTTP 官方接口调用 + 自实现 o 签名/AES 响应解密/priceToken protobuf 价格解码 + 官方鉴权会话",
+    "output": "五张工作表 xlsx（核心表35列 + 全字段保真 + 详情全字段 + 详情说明书 + 派生业务字段）+ JSON 结果（stats/errors/recovery_hint）",
+    "exit_codes": "0成功 / 1参数或业务错误 / 2环境缺失 / 3部分失败 / 4需登录"
+  },
+  "compatibility": "Python 3.10+；依赖 requests、cryptography、openpyxl（必装）；登录/滑块可选依赖 patchright、pillow、qrcode；Windows 控制台需 PYTHONIOENCODING=utf-8",
+  "publish_source": {
+    "note": "唯一正版发布源（GitHub 仓库地址待维护者填写，勿臆造）",
+    "github_repo": "<待填：药师帮询价助手的 GitHub 公开仓库 URL>",
+    "update_mechanism": "见 version/MAINTENANCE.md §4：运行时禁止自动更新；按需或每周调度 git fetch/pull；网络受限时用 hosts 钉 IP（https://hosts.gitcdn.top/hosts.json）解析 GitHub"
+  }
+}
