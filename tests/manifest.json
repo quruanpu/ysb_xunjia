@@ -52,6 +52,7 @@
     "tests/test_inquiry.py",
     "tests/test_price.py",
     "tests/test_unlock_isolation.py",
+    "tests/test_unlock_session.py",
     "version/MAINTENANCE.md",
     "version/PRINCIPLES.md",
     "version/VERSION.md"

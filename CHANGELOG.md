@@ -5,6 +5,20 @@
 - **Minor**：新增兼容能力
 - **Patch**：措辞与缺陷修复
 
+## 2.6.0
+### 采纳外部严格审查报告的 3 项真实问题（D1/D2/D5）
+
+经独立复核 `ysb_skill_defect_report_v2` 属实后修复（报告自撤销的 D3/G1、降级的 D4 与本次核验一致，未盲从）：
+
+- **D1（真缺陷 P1）**：`unlock.py` 会话导出 `export_session` 与 `switch_store_in_ctx` 原按 `by_name[name]=value` 后覆盖前去重，
+  同名 `Token` 在 `dian.ysbang.cn`(新) 与 `.ysbang.cn`(注入旧) 间**取值依赖遍历顺序**，顺序不巧会导出旧 Token 致纯 HTTP 40020。
+  改为**域优先级去重**（`dian.ysbang.cn` > 精确子域 > 宽域 `.ysbang.cn`），与顺序无关。新增单测覆盖两种遍历顺序。
+- **D2（能力缺口 P1）**：`unlock.py` 搜索未触发 40060（服务端豁免期）时原直接 `return`，**从不导出浏览器里那份完整登录态会话**，
+  导致「无风控」场景拿不到易盾 cookie、纯 HTTP 仍 40020。修复：`no_40060` 分支也导出/回写会话并交现有 `finally` 自验，
+  verdict 记 `no_40060`（可用以 self_verify 为准）。
+- **D5（真缺陷 P2）**：`export.py` `export_xlsx` 传无扩展名文件名时会写出无后缀文件。修复：`suffix==''` 时自动补 `.xlsx`。
+  新增单测。
+
 ## 2.5.0
 ### 采纳 WorkBuddy 官方技能发布形式 + 更名为「药师帮询价助手」
 

@@ -223,7 +223,7 @@ def export_xlsx(rows: list[dict], out_path: str | Path) -> str:
     """导出五张工作表（核心表 / 搜索行全字段保真 / 详情全字段 / 详情说明书 / 派生业务字段），返回实际写出的文件路径。
 
     out_path 可以是完整文件名，也可以是目录（或以 / 结尾的路径）；
-    给目录时自动生成带时间戳的 ysb_inquiry_<时间戳>.xlsx。
+    给目录时自动生成带时间戳的 ysb_inquiry_<时间戳>.xlsx；给无扩展名的文件名时自动补 .xlsx。
     """
     from openpyxl import Workbook
     from openpyxl.styles import Font
@@ -232,6 +232,9 @@ def export_xlsx(rows: list[dict], out_path: str | Path) -> str:
     if out_path.is_dir() or str(out_path).endswith(("/", "\\")):
         out_path.mkdir(parents=True, exist_ok=True)
         out_path = out_path / f"ysb_inquiry_{time.strftime('%Y%m%d_%H%M%S')}.xlsx"
+    elif out_path.suffix == "":
+        # 无扩展名时补 .xlsx，避免写出无后缀文件（D5）
+        out_path = out_path.with_suffix(".xlsx")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     wb = Workbook()

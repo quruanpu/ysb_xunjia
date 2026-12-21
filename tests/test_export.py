@@ -145,6 +145,15 @@ def test_out_path_creates_parent_dirs(tmp_path):
     assert Path(out).exists()
 
 
+def test_out_path_bare_name_gets_xlsx_suffix(tmp_path):
+    """D5：传入无扩展名的文件名，应自动补 .xlsx 且能被 openpyxl 读取。"""
+    bare = tmp_path / "report"          # 无后缀、非目录、不以斜杠结尾
+    out = export_xlsx([_row()], bare)
+    assert out.endswith(".xlsx") and Path(out).exists()
+    wb = openpyxl.load_workbook(out)
+    assert wb.sheetnames[0] == "询价核心表"
+
+
 def test_export_empty_rows(tmp_path):
     out = export_xlsx([], tmp_path / "a.xlsx")
     wb = openpyxl.load_workbook(out)

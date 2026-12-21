@@ -209,13 +209,35 @@ def auto_drag(pg, label=''):
     return True, 'gap=%s conf=%s dist=%s corr=%s' % (
         gap, g.get('confidence'), round(dist, 1), [c['status'] for c in corrections])
 
-def export_session(ctx, validate_ok, store_switch=None, page_store='?'):
-    # 注入 cookie(.ysbang.cn) 与页面写入 cookie(dian.ysbang.cn) 可能同名，按名去重
-    by_name = {}
+def _cookie_rank(dom):
+    """同名 cookie 的取值优先级：应用页实际域 dian.ysbang.cn 最高，精确子域次之，宽域(.ysbang.cn，注入)最低。"""
+    d = dom or ''
+    if d == 'dian.ysbang.cn':
+        return 3
+    if d.startswith('.'):
+        return 1
+    return 2
+
+
+def _dedup_ysbang_cookies(ctx):
+    """按 cookie 作用域去重：同名 Token 取更具体/更高优先级域的值，消除遍历顺序依赖（D1）。
+    真实场景中应用页把刷新后的新 Token 写在 dian.ysbang.cn，注入的旧 Token 在 .ysbang.cn。"""
+    best = {}
     for c in ctx.cookies():
-        if c['domain'].endswith('ysbang.cn'):
-            by_name[c['name']] = c['value']
-    cookies = [{'name': k, 'value': v} for k, v in by_name.items()]
+        dom = c.get('domain', '')
+        if not dom.endswith('ysbang.cn'):
+            continue
+        name = c['name']
+        prev = best.get(name)
+        if prev is None or _cookie_rank(dom) >= prev['_rank']:
+            best[name] = {'name': name, 'value': c['value'], 'domain': dom, '_rank': _cookie_rank(dom)}
+    return [{'name': v['name'], 'value': v['value']} for v in best.values()]
+
+
+def export_session(ctx, validate_ok, store_switch=None, page_store='?'):
+    # 注入 cookie(.ysbang.cn) 与页面写入 cookie(dian.ysbang.cn) 可能同名（Token），
+    # 按 cookie 作用域域优先级去重，避免依赖 ctx.cookies() 的遍历顺序而导出旧 Token（D1）
+    cookies = _dedup_ysbang_cookies(ctx)
     ck = {x['name']: x['value'] for x in cookies}
     cred = cookie_str_from(cookies)
     sess = {
@@ -247,8 +269,7 @@ def switch_store_in_ctx(ctx, target_store_id, store_title=None, address=None, us
     用浏览器当前会话的 rcfp/Token 走纯 HTTP 两步切店（与 ysb.client 同链路）。
     返回 {'requested':True,'store_id':...,'ok':bool,'code':str,'message':str,'page_store':str}
     """
-    cookies = [{'name': c['name'], 'value': c['value']} for c in ctx.cookies()
-               if c['domain'].endswith('ysbang.cn')]
+    cookies = _dedup_ysbang_cookies(ctx)
     ck = {x['name']: x['value'] for x in cookies}
     cred = cookie_str_from(cookies)
     c = YsbClient(cookie_str=cred, body_token=ck.get('Token', ''))
@@ -499,8 +520,20 @@ def main():
             result['triggered'] = bool(hit)
             result['hit_at'] = hit
             if not hit:
-                setstate('NO_TRIGGER', '搜索 %d 次未触发 40060' % MAX_SEARCH)
-                result['verdict'] = {'ok': False, 'reason': 'no_40060'}
+                # D2 修复：未触发风控（服务端豁免期）时，浏览器里正是完整可用的登录态，
+                # 此时更应导出/回写会话——否则「无风控」场景永远拿不到完整 cookie，纯 HTTP 会 40020。
+                setstate('NO_TRIGGER', '搜索 %d 次未触发 40060；导出浏览器完整会话' % MAX_SEARCH)
+                sess = export_session(ctx, True, store_switch=store_switch, page_store=store)
+                result['session_exported'] = {'body_token': sess['body_token'][:12],
+                                              'cookie_names': [x['name'] for x in sess['cookies']]}
+                if args.sync_credential:
+                    try:
+                        _sync_credential(args.sync_credential, sess)
+                        result['synced_credential'] = {'ok': True, 'path': args.sync_credential}
+                    except Exception as e:
+                        result['synced_credential'] = {'ok': False, 'error': str(e)[:160]}
+                result['verdict'] = {'ok': True, 'reason': 'no_40060',
+                                     'conclusion': '未触发风控（豁免期），已导出完整会话；实际可用性以 self_verify 为准'}
                 return
 
             # 2.5) 测试模式：滑块一出现就停（只读 DOM + 截图，绝不拖动/提交/导出）

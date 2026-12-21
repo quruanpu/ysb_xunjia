@@ -347,7 +347,8 @@ def _actual_files() -> set[str]:
             continue
         rel = p.relative_to(ROOT).as_posix()
         if ("__pycache__" in rel or rel.startswith(".runtime/")
-                or rel.startswith(".pytest_cache/") or rel.endswith(".pyc")):
+                or rel.startswith(".pytest_cache/") or rel.startswith(".git/")
+                or rel.endswith(".pyc")):
             continue
         if rel == "tests/manifest.json":
             continue
@@ -373,8 +374,9 @@ def test_manifest_excludes_runtime_and_caches():
     files = json.loads(_read(mf)).get("files", [])
     bad = [f for f in files
            if "__pycache__" in f or f.startswith(".runtime/")
-           or f.startswith(".pytest_cache/") or f.endswith(".pyc")]
-    assert not bad, f"清单含运行产物: {bad}"
+           or f.startswith(".pytest_cache/") or f.startswith(".git/")
+           or f.endswith(".pyc")]
+    assert not bad, f"清单含运行产物/版本库元数据: {bad}"
 
 
 def test_no_credentials_or_logs_in_package():

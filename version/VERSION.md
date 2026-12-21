@@ -1,6 +1,6 @@
 # 版本事实
 
-当前版本：2.5.0
+当前版本：2.6.0
 
 > 本文件是版本号的**权威入口之一**。三处版本必须同步：`SKILL.md` frontmatter `version:`、
 > `manifest.json` 的 `version`、本文件「当前版本：x.y.z」。`scripts/selftest.py` 与 CI 会校验一致。

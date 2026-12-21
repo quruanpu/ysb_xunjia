@@ -8,7 +8,7 @@
 """
 from __future__ import annotations
 
-__version__ = "2.5.0"
+__version__ = "2.6.0"
 
 from . import config, errors
 from .client import YsbClient, make_client

@@ -257,7 +257,8 @@ def _package_files() -> list[str]:
             continue
         rel = p.relative_to(ROOT).as_posix()
         if ("__pycache__" in rel or rel.startswith(".runtime/")
-                or rel.startswith(".pytest_cache/") or rel.endswith(".pyc")):
+                or rel.startswith(".pytest_cache/") or rel.startswith(".git/")
+                or rel.endswith(".pyc")):
             continue
         if rel == "tests/manifest.json":
             continue
