@@ -53,7 +53,7 @@
 **Token 由 `qrLoginStatus` 成功响应的 `Set-Cookie` 直接写入。**
 
 这一点很关键：只有 CDP 的 `responseReceivedExtraInfo` 能看到，Playwright 的普通响应头里看不到。
-早期结论「Token 必须由浏览器承载会话」已被推翻 —— 正因为 Token 走 `Set-Cookie`，
+正因为 Token 走 `Set-Cookie`，
 requests 会话可以直接吸收，登录器才能做成纯 HTTP。
 
 ## 凭证格式与位置

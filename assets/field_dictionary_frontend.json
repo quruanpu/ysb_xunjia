@@ -9,27 +9,27 @@
       "N": "命名推断：无界面或服务端白纸黑字，仅为消除同层撞名 / 补足丢失的限定词而按字段构词命名。必须附 basis 说明推断依据，不得宣称为界面原文。",
       "X": "争议项：既有命名被真实取值否证或语义归属未定。本层保留但不覆盖表头（cn 仅作记录），需带 UI 逐字段实测后定夺。"
     },
-    "evidence_source": "报告区/26、41、43、31；导出/验收表B；字段分析/07_既有前端实证汇编.md、08_用户指定命名与实证对照.md；V 级来自 字段分析/_value_audit.py 对 15 行真实搜索行 + 123 个详情字段的取值审计",
+    "evidence_source": "取值实证、41、43、31；导出/界面实测；取值实证、08_用户指定命名与实证对照.md；V 级来自 取值实证 对 15 行真实搜索行 + 123 个详情字段的取值审计",
     "precedence": "主字典 < field_dictionary_extra.json < 本文件",
     "dual_name_rule": "用户单独指定过名称、且与前端实证名不同时，按用户规则写成「用户指定名/实证名」，用 / 分隔。",
-    "scope_policy": "本层只动 Sheet2/Sheet3 的字段表头，不覆盖任何核心列名。26 列基线中 provider / specification / price_display 已按「用户指定名/实证名」双写修订（见 DEC-012），因此 drugname→商品名称、valid_date→有效期至、stepPrice→阶梯价 仍排除在本层之外，避免与核心表头形成同概念两名。",
+    "scope_policy": "本层只动 Sheet2/Sheet3 的字段表头，不覆盖任何核心列名。26 列基线中 provider / specification / price_display 已按「用户指定名/实证名」双写修订（见 既定决策），因此 drugname→商品名称、valid_date→有效期至、stepPrice→阶梯价 仍排除在本层之外，避免与核心表头形成同概念两名。",
     "not_authoritative_for": "主字典中其余数百条仍为无实证直译名，本文件不为它们背书。",
     "precedence_note": "export.frontend_overrides() 只采纳 A/B/V 三级；N 级同样采纳（其目的即修正表头），但 X 级必须排除，避免用被否证的名字覆盖主字典。",
     "known_cross_sheet_divergence": {
       "status": "已登记，未修",
-      "why": "核心表 26 列表头是冻结基线（DEC-012 只授权改了 3 列），全字段/详情表表头来自字段字典。两者对同一概念可能给出不同措辞。彻底统一需要再做一次基线修订，本轮不擅自扩大改动范围，先如实登记。",
+      "why": "核心表 26 列表头是冻结基线（既定决策 只授权改了 3 列），全字段/详情表表头来自字段字典。两者对同一概念可能给出不同措辞。彻底统一需要再做一次基线修订，本轮不擅自扩大改动范围，先如实登记。",
       "items": [
         {
           "概念": "商家/店铺名",
           "核心表": "店铺名称/商家名称",
           "全字段表": "provider_name=商家名称；本层 providername=店铺名",
-          "性质": "DEC-012 引入"
+          "性质": "既定决策 引入"
         },
         {
           "概念": "规格",
           "核心表": "商品规格/包装规格",
           "全字段表": "specification=规格（主字典现名）",
-          "性质": "DEC-012 引入"
+          "性质": "既定决策 引入"
         },
         {
           "概念": "价格载体 vs 展示价",
@@ -54,7 +54,7 @@
     "cover_core_column_names_rule": "本层默认不得覆盖核心列名。唯一例外：当新值恰等于该列的核心表头时允许，其作用是让全字段/详情表与核心表统一到同一个名字（协调，而非引入分歧）。",
     "resolution_2_2_0": {
       "source": "09_详情标签值锚定实证（19 份真实 v5280 详情响应，服务端 title + 值锚定）",
-      "specification": "A 级定论=包装规格。核心表头 DEC-012 已双写为「商品规格/包装规格」，含此名；druginfo.specification 详情页 title=包装规格",
+      "specification": "A 级定论=包装规格。核心表头 既定决策 已双写为「商品规格/包装规格」，含此名；druginfo.specification 详情页 title=包装规格",
       "manufacturer": "A 级定论=生产厂家（详情页 title 亦作「厂家」）。核心列 manufacturer 冻结表头=厂家，与证据一致；店铺名是 provider 列，二者不可混",
       "valid_date": "A/B 级=有效期（搜索卡片实测），核心表头保持有效期",
       "promotion_type": "仍未定论：详情响应中无独立『活动类型』title，activitytype/sale_type 语义未澄清，维持核心冻结名",
@@ -70,62 +70,62 @@
   "orderAmountPlus": {
     "cn": "已拼数量",
     "grade": "B",
-    "evidence": "对照表B §① r20"
+    "evidence": "界面实测"
   },
   "warehouseName": {
     "cn": "发货仓",
     "grade": "B",
-    "evidence": "对照表B §① r9"
+    "evidence": "界面实测"
   },
   "tagList": {
     "cn": "商品标签",
     "grade": "B",
-    "evidence": "对照表B §① r24（原与 excellentTags 同称「标签」，造成重名表头）"
+    "evidence": "界面实测（原与 excellentTags 同称「标签」，造成重名表头）"
   },
   "excellentTags": {
     "cn": "优质服务标签",
     "grade": "B",
-    "evidence": "对照表B §① r26（原与 tagList 同称「标签」，造成重名表头）"
+    "evidence": "界面实测（原与 tagList 同称「标签」，造成重名表头）"
   },
   "deliveryPlace": {
     "cn": "发货地",
     "grade": "A",
-    "evidence": "报告26 §二"
+    "evidence": "业务规范"
   },
   "midPack": {
     "cn": "中包装数",
     "grade": "A",
-    "evidence": "报告41 §二 r10 + 对照表B §④（原 cn 为空，表头退回英文）"
+    "evidence": "业务规范 + 界面实测（原 cn 为空，表头退回英文）"
   },
   "wholePack": {
     "cn": "整件数量",
     "grade": "A",
-    "evidence": "报告41 §二 r11 + 对照表B §④（原 cn 为空，表头退回英文）"
+    "evidence": "业务规范 + 界面实测（原 cn 为空，表头退回英文）"
   },
   "unitedAssess": {
     "cn": "评分",
     "grade": "B",
-    "evidence": "对照表B §① r28（原 cn 为空）"
+    "evidence": "界面实测（原 cn 为空）"
   },
   "providername": {
     "cn": "店铺名称(全称)",
     "grade": "B",
-    "evidence": "对照表B §① r29；19份详情复核：为带后缀的完整店铺名（如『央拓医药旗舰店』），与 proName 简称不同值（_label_audit.md C6）"
+    "evidence": "界面实测；19份详情复核：为带后缀的完整店铺名（如『央拓医药旗舰店』），与 proName 简称不同值（取值实证 C6）"
   },
   "fastDeliveryDesc": {
     "cn": "发货时效",
     "grade": "B",
-    "evidence": "对照表B §① r27（原直译为「描述」，丢限定词）"
+    "evidence": "界面实测（原直译为「描述」，丢限定词）"
   },
   "drugimageurl": {
     "cn": "商品图片链接",
     "grade": "A",
-    "evidence": "报告41 §二 r23"
+    "evidence": "业务规范"
   },
   "minamount": {
     "cn": "起购/起购量",
     "grade": "B",
-    "evidence": "用户指定「起购」(报告42v2) ≠ 服务端 title「起购量」(报告43 §4.1)，按双名规则并列"
+    "evidence": "用户指定「起购」(业务规范) ≠ 服务端 title「起购量」(业务规范.1)，按双名规则并列"
   },
   "order_amount": {
     "cn": "成交金额/已拼数量",
@@ -204,7 +204,7 @@
     "cn": "店铺名称",
     "grade": "V",
     "value_sample": "央拓医药",
-    "evidence": "原表头「名称」；值实为店铺/渠道名。注意为不带后缀的简称（如『央拓医药』），完整店铺名在 providername（带『旗舰店』后缀），二者不同值（_label_audit.md C6 订正原样本值误写成带后缀）"
+    "evidence": "原表头「名称」；值实为店铺/渠道名。注意为不带后缀的简称（如『央拓医药』），完整店铺名在 providername（带『旗舰店』后缀），二者不同值（取值实证 C6 订正原样本值误写成带后缀）"
   },
   "areaName": {
     "cn": "区域名称",

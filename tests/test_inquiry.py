@@ -334,7 +334,7 @@ def test_batch_detail_40004_counted_not_error(monkeypatch):
 
 
 def test_batch_threads_active_buttons(monkeypatch):
-    """报告42 K 组：请求 button_list 必须透传到行级『本批筛选条件』末列。"""
+    """业务规范K 组：请求 button_list 必须透传到行级『本批筛选条件』末列。"""
     def fake_fetch_one(client, variety, searchkey, pages=1, pagesize=60,
                        sort="默认", buttons=None, button_list=None):
         return {"variety": variety, "searchkey": searchkey,

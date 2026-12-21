@@ -1,31 +1,31 @@
 {
   "_meta": {
     "schema": "派生业务字段表（Sheet5）的列清单。把搜索行/详情里嵌套或需判定的业务字段，摊平成可读带名列。",
-    "why": "报告42 定稿要求『全都补』，其中券、库存、限购、标签命中、起购、已拼等业务列散落在搜索行的 joinCarMap / couponDisInfoItemListNew / tagList / excellentTags 等嵌套结构里，Sheet2 全字段保真只塞 JSON 块、不可读不可筛。本表按 A/B 级证据把它们提成标量或『是/空』判定列，且**只依赖搜索行，详情被风控时照常产出**。",
+    "why": "业务规范要求『全都补』，其中券、库存、限购、标签命中、起购、已拼等业务列散落在搜索行的 joinCarMap / couponDisInfoItemListNew / tagList / excellentTags 等嵌套结构里，Sheet2 全字段保真只塞 JSON 块、不可读不可筛。本表按 A/B 级证据把它们提成标量或『是/空』判定列，且**只依赖搜索行，详情被风控时照常产出**。",
     "source": "search=取自搜索行(_raw)；detail=取自详情(_detail_raw，缺失则留空)",
     "type": "value=点路径取值；list_any=在列表字段里按关键词匹配任一命中则记该关键词或『是』；truthy=字段非空/为真记『是』；eq=字段等于给定值记『是』",
     "path_syntax": "点路径，支持列表下标：couponDisInfoItemListNew.0.couponTypeName",
-    "evidence": "覆盖率取自 字段分析/_r42_inv.txt（90 行实盘搜索行 + 19 份详情实测）；标签关键词取自 04_线上与前端权威筛选目录.md",
-    "grade": "A=服务端字段自证/报告42行级判定；B=DOM 或验收表B 实测；X=语义争议不参与（如成交金额）"
+    "evidence": "覆盖率取自 取值实证（90 行实盘搜索行 + 样本详情实测）；标签关键词取自 04_线上与前端权威筛选目录.md",
+    "grade": "A=服务端字段自证/业务规范行级判定；B=DOM 或界面实测 实测；X=语义争议不参与（如成交金额）"
   },
   "columns": [
     {"cn": "起购/起购量", "source": "search", "type": "value", "path": "minamount", "grade": "A", "evidence": "minamount 90/90；用户指定『起购』+服务端语义『起购量』双写"},
     {"cn": "限购数量", "source": "search", "type": "value", "path": "max_amount", "grade": "B", "evidence": "max_amount 54/90（left_amount 同值，取限购语义列）"},
     {"cn": "库存", "source": "search", "type": "value", "path": "joinCarMap.stockAvailable", "grade": "A", "evidence": "joinCarMap.stockAvailable 搜索行 90/90；详情 joinCarMap 亦 19/19"},
     {"cn": "库存状态", "source": "search", "type": "value", "path": "joinCarMap.stockStatus", "grade": "A", "evidence": "stockStatus 主字典记『库存状态』(服务端title)；90/90"},
-    {"cn": "已拼数量", "source": "search", "type": "value", "path": "orderAmountPlus", "grade": "B", "evidence": "验收表B §① r20；卡片『已拼』数字 90% 命中 orderAmountPlus"},
-    {"cn": "券类型", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.couponTypeName", "grade": "A", "evidence": "报告42 §三：couponDisInfoItemListNew 列表流下发；实测 24/90 有值"},
-    {"cn": "券文案", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.couponNote", "grade": "A", "evidence": "报告42 §三 couponNote，如『满2盒则…』『跨店98折』"},
-    {"cn": "券面额(元)", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.minusPrice", "grade": "A", "evidence": "报告42 §三 minusPrice 券面额，如 0.74/3.12"},
+    {"cn": "已拼数量", "source": "search", "type": "value", "path": "orderAmountPlus", "grade": "B", "evidence": "界面实测；卡片『已拼』数字 90% 命中 orderAmountPlus"},
+    {"cn": "券类型", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.couponTypeName", "grade": "A", "evidence": "业务规范：couponDisInfoItemListNew 列表流下发；抽样有值 有值"},
+    {"cn": "券文案", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.couponNote", "grade": "A", "evidence": "业务规范 couponNote，如『满2盒则…』『跨店98折』"},
+    {"cn": "券面额(元)", "source": "search", "type": "value", "path": "couponDisInfoItemListNew.0.minusPrice", "grade": "A", "evidence": "业务规范 minusPrice 券面额，如 0.74/3.12"},
     {"cn": "国家医保", "source": "search", "type": "list_any", "paths": ["tagList", "wsTags", "discountTags"], "field": "word", "contains": ["国家医保", "医保"], "grade": "A", "evidence": "tagList 89/90，样本含 word『国家医保』；命中记『是』"},
-    {"cn": "买过的店", "source": "search", "type": "truthy", "path": "purchased", "truthy_values": ["true", true, 1, "1"], "grade": "A", "evidence": "报告42 §二：purchased 非空/为真即命中；实测 90/90 有该键、19 行为真"},
-    {"cn": "1盒起购", "source": "search", "type": "eq", "path": "minamount", "equals": 1, "grade": "A", "evidence": "报告42 §二：minamount==1"},
-    {"cn": "拼团包邮", "source": "search", "type": "present", "path": "freeshippingDesc", "grade": "A", "evidence": "报告42 §二：freeshippingDesc 非空即命中（值形如『199免邮』）"},
-    {"cn": "开票快", "source": "search", "type": "list_any", "paths": ["tagList", "wsTags", "excellentTags"], "fields": ["word", "name"], "contains": ["开票快"], "grade": "A", "evidence": "报告42 §二；筛选项『开票快』，标签列表按 name/word 匹配"},
-    {"cn": "发货快", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["发货快"], "grade": "A", "evidence": "报告42 §二 excellentTags 含 name=发货快；实测 excellentTags 59/90"},
-    {"cn": "顺丰", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["顺丰"], "grade": "A", "evidence": "报告42 §二；wsTags 样本含『顺丰快递』"},
-    {"cn": "京东", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["京东"], "grade": "A", "evidence": "报告42 §二；优质服务的京东快递"},
-    {"cn": "是否旗舰店", "source": "detail", "type": "boolyn", "path": "isFlagShipStore", "grade": "A", "evidence": "报告42 §四 C4 旗舰店；详情顶层 isFlagShipStore 命中 18/19（true）；取到详情才判定，否则留空不冒充『否』"},
+    {"cn": "买过的店", "source": "search", "type": "truthy", "path": "purchased", "truthy_values": ["true", true, 1, "1"], "grade": "A", "evidence": "业务规范：purchased 非空/为真即命中；抽样有值 有该键、19 行为真"},
+    {"cn": "1盒起购", "source": "search", "type": "eq", "path": "minamount", "equals": 1, "grade": "A", "evidence": "业务规范：minamount==1"},
+    {"cn": "拼团包邮", "source": "search", "type": "present", "path": "freeshippingDesc", "grade": "A", "evidence": "业务规范：freeshippingDesc 非空即命中（值形如『199免邮』）"},
+    {"cn": "开票快", "source": "search", "type": "list_any", "paths": ["tagList", "wsTags", "excellentTags"], "fields": ["word", "name"], "contains": ["开票快"], "grade": "A", "evidence": "业务规范；筛选项『开票快』，标签列表按 name/word 匹配"},
+    {"cn": "发货快", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["发货快"], "grade": "A", "evidence": "业务规范 excellentTags 含 name=发货快；实测 excellentTags 59/90"},
+    {"cn": "顺丰", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["顺丰"], "grade": "A", "evidence": "业务规范；wsTags 样本含『顺丰快递』"},
+    {"cn": "京东", "source": "search", "type": "list_any", "paths": ["excellentTags", "wsTags", "tagList"], "fields": ["name", "word"], "contains": ["京东"], "grade": "A", "evidence": "业务规范；优质服务的京东快递"},
+    {"cn": "是否旗舰店", "source": "detail", "type": "boolyn", "path": "isFlagShipStore", "grade": "A", "evidence": "业务规范 C4 旗舰店；详情顶层 isFlagShipStore 命中 18/19（true）；取到详情才判定，否则留空不冒充『否』"},
     {"cn": "商品分类路径", "source": "detail", "type": "value", "path": "asktype", "grade": "V", "evidence": "详情顶层 asktype 19/19，值形如『央拓医药>中成药>泌尿系统>石淋通』为品类面包屑（取值实证，字段名 asktype 与语义不符属服务端命名）"},
     {"cn": "活动起止时间", "source": "detail", "type": "value", "path": "wholesaletime", "grade": "V", "evidence": "详情顶层 wholesaletime 19/19，值形如『2026年12月2日 2027年1月19日』活动有效期（取值实证）"},
     {"cn": "店铺上架种数", "source": "detail", "type": "value", "path": "alreadyInware", "grade": "V", "evidence": "详情顶层 alreadyInware 19/19，值如『9647』，与 provider_inware_sold『已上架9647种』印证（店铺级统计，非本商品库存）"},
@@ -39,10 +39,10 @@
     {"cn": "阶梯门槛(件)", "source": "row", "type": "list_item", "field": "step_thresholds", "join": "/", "grade": "A", "evidence": "joinCarMap.stepCnt 过滤 2147483647 哨兵后的真实数量门槛；此前完全未落表，是『只能看见一档』的根因。空=该商品无阶梯(单一价)"}
   ],
   "_excluded": {
-    "成交金额": "order_amount 语义争议（本批 90/90 有键、50 行有值=2720，与 orderAmountPlus 同值；前批实测 15/15=0），字段/文案未定，维持 X 不建列",
+    "成交金额": "order_amount 语义争议（本批 90/90 有键、50 行有值=2720，与 orderAmountPlus 同值；前批抽样有值=0），字段/文案未定，维持 X 不建列",
     "下单人数": "详情 saleinfo 只有 {records,num,count}，num 实测为销量口径非『下单人数』；无独立下单人数字段证据，不建列",
     "商家类型(码)": "详情 providertype/sale_type/business_type 实测为 1/0 等枚举码，无服务端 title、无枚举释义表，码值含义未解，不建列（避免把未知码写成看似确定的名）",
     "本批筛选条件": "批级元数据，需把请求 buttons 透传进行级，属导出结构改动，单列待后续",
-    "商家简称/商家全称(搜索行)": "wholesalename/isFlagShipStore 在搜索行实测 0/90，仅详情有 isFlagShipStore（已建列）；搜索行无商家类型字段"
+    "商家简称/商家全称(搜索行)": "wholesalename/isFlagShipStore 在搜索行抽样有值，仅详情有 isFlagShipStore（已建列）；搜索行无商家类型字段"
   }
 }

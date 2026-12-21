@@ -1,7 +1,23 @@
 ---
 name: yaoshibang-inquiry-assistant
-description: 药师帮询价助手——帮助商家前端询价，使用需官方账号，按官方鉴权！面向药师帮（dian.ysbang.cn）B2B 采购站的商品询价：查药品价格、按商家/厂家/规格筛选、排序、翻页、取商品详情、导出询价表、批量后台询价，以及 40060 风控滑块解锁。登录与询价全程调用药师帮官方接口、按官方鉴权（用商家本人的官方账号），仅风控滑块需浏览器现场拖动。凡涉及 药师帮、ysbang、药品询价、查药价、药品比价、导出询价表、批量询价、40060 风控，一律用本技能。产出 询价 xlsx（核心表 + 全字段保真 + 详情全字段 + 详情说明书 + 派生业务字段）与 JSON 结果。
-version: 2.6.0
+version: 2.7.0
+author: "刘蕊成"
+display_name: "药师帮询价助手"
+display_name_en: "Yaoshibang-Inquiry-Assistant"
+description: "药师帮询价助手——帮助商家前端询价，使用需官方账号，按官方鉴权！面向药师帮（dian.ysbang.cn）B2B 采购站的商品询价：查药品价格、按商家/厂家/规格/快捷标签筛选、排序、翻页、取商品详情、导出询价表、批量后台询价，以及 40060 风控滑块解锁。凡涉及 药师帮、ysbang、药品询价、查药价、药品比价、导出询价表、批量询价、40060 风控，一律用本技能。"
+description_zh: "调用药师帮官方接口做商家前端询价，登录与询价按官方鉴权，仅风控滑块需浏览器现场拖动；产出五张工作表的询价 xlsx 与 JSON 结果。"
+description_en: "Programmatic drug price inquiry on the Yaoshibang (dian.ysbang.cn) B2B store for merchants, using official accounts and official authentication; search/filter/sort/paginate/detail, decode authoritative prices, export xlsx, and unlock 40060 risk-control sliders."
+triggers: 药师帮；ysbang；药品询价；查药价；药品比价；导出询价表；批量询价；40060 风控；前端询价
+examples_zh:
+  - "帮我查一下布洛芬缓释胶囊在药师帮各商家的价格并导出表格"
+  - "在药师帮按销量排序翻 3 页查三金片，只看央拓医药的商品"
+  - "药师帮询价提示 40060，帮我解锁后继续批量导出"
+examples_en:
+  - "Query ibuprofen prices across sellers on Yaoshibang and export to xlsx"
+  - "Search sanjinpian sorted by sales, 3 pages, only one seller"
+  - "Yaoshibang returns 40060; unlock and continue the batch export"
+license: "MIT"
+compatibility: "Python 3.10+；必装 requests、cryptography、openpyxl；登录/滑块可选 patchright、pillow、qrcode；Windows 控制台需 PYTHONIOENCODING=utf-8。"
 ---
 
 # 药师帮询价助手
@@ -207,14 +223,14 @@ python scripts/selftest.py --online   # 在线冒烟（需有效凭证，默认�
 
 - **询价核心表**：36 列（26 列基线 + 10 列追加），全中文表头，一行一商品
 - **全字段保真**：**搜索响应行**的全部原始字段，表头中文优先，查不到时退回英文
-- **详情全字段**：**详情接口响应**的全部顶层字段（实测 129 列）。
+- **详情全字段**：**详情接口响应**的全部顶层字段（抽样观测 列）。
   详情是独立接口的独立数据，只收录真正取到详情的那些行；
   用 `--no-detail` 或详情被风控挡住时该表只有表头
 - **详情说明书**：把埋在 `druginfo` 嵌套块里、服务端带中文标签的高价值文本字段
   （批准文号 / 通用名 / 包装规格 / 生产厂家 / 医保代码 / 主要成分 / 功能主治 /
   用法用量 / 不良反应 / 禁忌 / 注意事项 / OTC分类 / 建议零售价 …）摊平成带名列。
   列清单见 `assets/detail_manual_fields.json`，仅收录真正取到详情的行
-- **派生业务字段**：报告42『全都补』的业务列，分两类来源：
+- **派生业务字段**：业务规范『全都补』的业务列，分两类来源：
   - **搜索行**（详情被风控也产出）：起购 / 限购 / 库存 / 库存状态 / 已拼数量 / 券类型 / 券文案 / 券面额，
     及 8 个标签命中判定（国家医保 / 买过的店 / 1盒起购 / 拼团包邮 / 开票快 / 发货快 / 顺丰 / 京东，命中记「是」）。
     以及**阶梯价逐档展开**：`阶梯价1档`…`阶梯价5档`（priceToken field7 各档价，不再塌缩成一个区间）+
@@ -227,7 +243,7 @@ python scripts/selftest.py --online   # 在线冒烟（需有效凭证，默认�
 不含详情页**——详情字段看第三、第四张表，业务派生看第五张表。
 
 表头中文名分三层来源，**可信度不同**：核心表 26 列有实证；详情说明书表的列名
-由服务端 title + 真实抓包值锚定（A 级，见 `字段分析/09_详情标签值锚定实证.md`）；
+由服务端 title + 真实抓包值锚定（A 级，见 `取值实证`）；
 「全字段保真 / 详情全字段」两表优先取 `field_dictionary_frontend.json`（带出处与
 A/B/V/N 等级的实证名），其次才是主字典里**按字段名直译**出来的名字。因此这两张表里
 部分表头可能仍显得笼统（如「描述」「数量」），**不要把它们的措辞当成前端原文**。

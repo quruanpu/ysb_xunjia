@@ -13,6 +13,7 @@
     "assets/openapi.yaml",
     "assets/stores.json",
     "assets/tasks.example.json",
+    "icon.svg",
     "manifest.json",
     "references/api-contract.md",
     "references/batch.md",

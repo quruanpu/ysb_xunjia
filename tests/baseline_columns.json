@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "v1 核心表基线快照。v2 的 CORE_COLUMNS / CORE_COLUMNS_CN 必须与此逐字一致（selftest 第 14 项校验）。v2 追加的 9 列见 inquiry.APPEND_COLUMNS，不在此基线内。2026-12-18 基线修订（DEC-012）：provider / specification / price_display 三列表头按「用户指定名/前端实证名」双写，列名与列序不变。",
+    "note": "v1 核心表基线快照。v2 的 CORE_COLUMNS / CORE_COLUMNS_CN 必须与此逐字一致（selftest 第 14 项校验）。v2 追加的 9 列见 inquiry.APPEND_COLUMNS，不在此基线内。2026-12-18 基线修订（既定决策）：provider / specification / price_display 三列表头按「用户指定名/前端实证名」双写，列名与列序不变。",
     "source": "ysb-inquiry v1 executor/inquiry.py CORE_COLUMNS / CORE_COLUMNS_CN"
   },
   "columns": [

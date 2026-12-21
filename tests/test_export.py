@@ -392,7 +392,7 @@ def _cn_groups() -> dict[str, list[str]]:
 
 
 def _duplicate_cn_keys() -> list[str]:
-    """共用同一个中文名的字段（实测 7 组）。"""
+    """共用同一个中文名的字段（抽样观测 组）。"""
     return [k for ks in _cn_groups().values() if len(ks) > 1 for k in ks]
 
 
@@ -527,7 +527,7 @@ def test_manual_columns_well_formed_and_unique():
     assert all("." in c["path"] or c["path"] not in ALL_COLUMNS for c in cols)
 
 
-# ── Sheet5：派生业务字段（报告42 全都补，取自搜索行） ───────────────────
+# ── Sheet5：派生业务字段（业务规范全都补，取自搜索行） ───────────────────
 DERIVED_RAW = {
     "wholesaleid": "W1", "minamount": 1, "max_amount": 20,
     "joinCarMap": {"stockAvailable": 16090, "stockStatus": "有货"},

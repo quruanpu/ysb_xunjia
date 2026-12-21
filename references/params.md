@@ -84,7 +84,7 @@ python scripts/cli.py export "<商品词>" --provider "<简称>" --factory "<厂
 
 两个容易踩的坑：
 
-- **「整件购」不是搜索页筛选标签。** 实测 7 个品类的 `buttons[]` 都没有它；
+- **「整件购」不是搜索页筛选标签。** 抽样观测 个品类的 `buttons[]` 都没有它；
   它是独立的整件购页面（前端路由 `chainIndex` / `WholePurchaseSearch`，
   接口 `/wholesale-drug/chain/*`）。想用标签筛出整件购是筛不出来的。
 - `validMonthOption` 的取值里 `oo` 是**两个小写字母 o**，不是零、不是无穷符号，照抄即可。

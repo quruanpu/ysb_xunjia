@@ -35,6 +35,10 @@ BANNED_DOC_TOKENS = [
     "login_native", "unlock_and_export", "gap_edge", "schemas/",
     "clear_captcha", "evidence/",
     "C:\\", "D:\\", "/Users/", "/home/",
+    # §1.2 包外证据引用 / §1.1 开发态叙事（技能包不得引用工作区外部文件或过程记录）
+    "字段分析", "报告区", "学习专区", "任务专区", "验收表", "对照表B",
+    "_label_audit", "_value_audit", "_r42", "_step_", "deobf_app",
+    "Leyao_BotSkill", ".workbuddy", "fix_session",
 ]
 
 # 架构审计：核心库禁止 import 的模块
@@ -189,8 +193,12 @@ def c_cli_isolation():
 
 
 def c_doc_purity():
-    files = [ROOT / "SKILL.md", ROOT / "README.md"] + sorted(REFERENCES.glob("*.md"))
+    import re
+    files = ([ROOT / "SKILL.md", ROOT / "README.md", ROOT / "CHANGELOG.md"]
+             + sorted(REFERENCES.glob("*.md")) + sorted(ASSETS.glob("*.json"))
+             + sorted((ROOT / "version").glob("*.md")))
     bad = []
+    ext_re = re.compile(r"报告\s?\d{2}|DEC-\d+")
     for p in files:
         if not p.exists():
             continue
@@ -198,7 +206,10 @@ def c_doc_purity():
         for tok in BANNED_DOC_TOKENS:
             if tok in text:
                 bad.append(f"{p.name}: {tok}")
-    return not bad, ("文档无 v1 遗留符号与绝对路径" if not bad else "; ".join(bad[:8]))
+        m = ext_re.search(text)
+        if m:
+            bad.append(f"{p.name}: {m.group(0)}")
+    return not bad, ("文档/数据无外部引用与开发态叙事" if not bad else "; ".join(bad[:8]))
 
 
 def c_skill_structure():
@@ -499,7 +510,7 @@ def package_check(zip_path: str) -> tuple[bool, str]:
             if not n.endswith((".md", ".json", ".yaml", ".yml", ".txt", ".py")):
                 continue
             base = n.lower().rsplit("/", 1)[-1]
-            in_tests = "/tests/" in n.lower()
+            in_tests = "/tests/" in n.lower() or n.lower().startswith("tests/")
             if base in auditors or in_tests:
                 continue
             try:

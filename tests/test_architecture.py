@@ -392,7 +392,7 @@ def test_no_credentials_or_logs_in_package():
 
 # ── selftest 自身 ────────────────────────────────────────────────────────
 def test_dual_name_rule_applied_to_designated_core_columns():
-    """用户单独指定过、且与前端实证名不同的核心列，必须双写并用 / 分隔（DEC-012）。"""
+    """用户单独指定过、且与前端实证名不同的核心列，必须双写并用 / 分隔（既定决策）。"""
     from ysb.inquiry import CORE_COLUMNS_CN
     expect = {
         "price_display": "挂网价(元)/当前价(元)",

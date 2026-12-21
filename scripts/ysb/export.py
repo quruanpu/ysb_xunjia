@@ -311,7 +311,7 @@ def export_xlsx(rows: list[dict], out_path: str | Path) -> str:
                         *[_cell(v) for v in vals]])
 
     # ── Sheet5 派生业务字段 ──
-    # 报告42 要求『全都补』的券/库存/限购/标签命中等，散落在搜索行的
+    # 业务规范要求『全都补』的券/库存/限购/标签命中等，散落在搜索行的
     # joinCarMap / couponDisInfoItemListNew / tagList / excellentTags 里，
     # Sheet2 只塞 JSON 块。本表提成标量或『是/空』判定列，只依赖搜索行。
     dcols = derived_columns()

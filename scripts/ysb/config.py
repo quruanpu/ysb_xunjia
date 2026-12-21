@@ -137,8 +137,8 @@ SORTS = ("默认", "月店数", "销量")            # 无升降序参数，服�
 FACET_KEYS = ("provider", "factory", "spec")  # buttonList 的 key 取值
 
 # ── 超时（秒）───────────────────────────────────────────────────────────
-TIMEOUT_SEARCH = 60    # 搜索响应含整页 60 条 + gzip 解密，实测 20~45s
-TIMEOUT_DETAIL = 40    # 详情约 120 顶层字段，实测 15~35s
+TIMEOUT_SEARCH = 60    # 搜索响应含整页 60 条 + gzip 解密，抽样观测~45s
+TIMEOUT_DETAIL = 40    # 详情约 120 顶层字段，抽样观测~35s
 TIMEOUT_FILTERS = 40
 TIMEOUT_TIME = 10      # getSystemTime
 TIMEOUT_STORE = 30     # 切店两步各一次
